@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "purpose": "Ten synthetic acceptance cases cover varied requirement structures, audiences, journeys and external obligations. This corpus is useful for regression checks but does not replace human review or evaluation against real SRS documents.",
+  "cases": [
+    {
+      "id": "public-information",
+      "source": "INF-01: Home shall display a search box and a list of public notices. INF-02: Searching notices by title shall show matching notices or a No notices found state. INF-03: Selecting a notice shall open its detail page with title, publication date and full body. INF-04: Contact shall display supplied office contact details. No login or application workflow is required.",
+      "expected_screens": ["Home with notice search", "Notice detail", "Contact"],
+      "expected_journeys": ["Search matching title", "Search no match", "Open selected notice detail"],
+      "forbidden_features": ["Login", "Application submission"],
+      "owner_inputs": ["Office contact details", "Approved notice content"]
+    },
+    {
+      "id": "appointment-booking",
+      "source": "BK-01: Booking shall require patient name and appointment date. BK-02: Submitting with either field empty shall display an associated validation error and shall not create a booking. BK-03: A valid submission shall create a mock booking and display a confirmation reference. BK-04: My bookings shall show the created booking after navigation. BK-05: Cancelling a booking shall update its status to Cancelled. Real scheduling and authentication services are out of frontend scope.",
+      "expected_screens": ["Booking form", "My bookings"],
+      "expected_journeys": ["Required-field errors", "Create booking and view it on My bookings", "Cancel existing booking"],
+      "forbidden_features": ["Real authentication server", "Real scheduling API"],
+      "external_obligations": ["Real scheduling", "Real authentication"]
+    },
+    {
+      "id": "inventory",
+      "source": "INV-01: Inventory list shall show item code, name and quantity using mock records. INV-02: Users shall filter items by name and open item detail. INV-03: Add item shall require a unique item code, name and nonnegative integer quantity. INV-04: Duplicate item codes and negative quantities shall display errors without saving. INV-05: Editing quantity shall update the list and detail consistently. No stock procurement or billing is required.",
+      "expected_screens": ["Inventory list", "Item detail", "Add or edit item"],
+      "expected_journeys": ["Filter items", "Reject duplicate code", "Reject negative quantity", "Save item and view detail", "Update quantity across views"],
+      "forbidden_features": ["Billing", "Procurement"]
+    },
+    {
+      "id": "approval-workflow",
+      "source": "WF-01: Author workspace shall create a draft with title and body. WF-02: Submit for review shall change draft status to Pending review and show it in the reviewer queue. WF-03: Reviewer may approve or return a draft; returning requires a comment. WF-04: Approval shall change status to Approved. WF-05: Returned drafts shall show the review comment to the author. Roles are selectable mock personas; no permission enforcement server is requested.",
+      "expected_screens": ["Author workspace", "Reviewer queue", "Draft review"],
+      "expected_journeys": ["Create and submit draft", "Reviewer sees submitted draft", "Return requires comment", "Author sees returned comment", "Approve draft"],
+      "external_obligations": ["Production permission enforcement"],
+      "forbidden_features": ["Authentication backend"]
+    },
+    {
+      "id": "reporting",
+      "source": "RP-01: Dashboard shall display a mock monthly revenue table and total. RP-02: Start and end date filters shall limit displayed rows and recalculate the total. RP-03: A start date after the end date shall display an error. RP-04: No matching records shall display an empty state. RP-05: Export CSV shall include only filtered rows and their column headers. RP-06: Production data shall be backed up daily with a recovery point objective of 24 hours; this is an operations obligation, not a recovery screen.",
+      "expected_screens": ["Reporting dashboard"],
+      "expected_journeys": ["Filter date range and recalculate total", "Reject reversed date range", "No results empty state", "Export filtered CSV"],
+      "manual_runner_cases": ["CSV download content requires download-specific verification"],
+      "external_obligations": ["Daily backups and recovery point objective"],
+      "forbidden_features": ["Disaster recovery screen"]
+    },
+    {
+      "id": "course-enrolment",
+      "source": "The catalogue shall show courses with title, subject, level and available seats. Learners can filter by subject and level, then inspect course details. Enrolment requires learner name and course selection; success shows a reference. The catalogue reflects the enrolment in its remaining-seat value. Course capacity remains an authoritative service obligation outside the frontend prototype.",
+      "expected_screens": ["Course catalogue", "Course detail", "Enrolment"],
+      "expected_journeys": ["Filter by subject and level", "Open course detail", "Enrol and show reference", "Update remaining seats in mock state"],
+      "external_obligations": ["Authoritative course capacity"],
+      "forbidden_features": ["Instructor administration", "Real enrolment API"]
+    },
+    {
+      "id": "travel-reservation",
+      "source": "TR-10: A traveller searches trips by origin, destination and travel date. TR-11: Results show duration, departure time and fare. TR-12: The traveller can select a result and enter traveller details. TR-13: Confirmation shows the selected trip and a booking reference. TR-14: Changing search criteria replaces the previous result list. Actual seat inventory and ticket issuance are external services.",
+      "expected_screens": ["Trip search and results", "Traveller details", "Reservation confirmation"],
+      "expected_journeys": ["Search trips", "Select a trip", "Submit traveller details", "Show confirmation", "Change search criteria"],
+      "external_obligations": ["Actual seat inventory", "Ticket issuance"],
+      "forbidden_features": ["Unrequested hotel booking", "Real ticket issuance"]
+    },
+    {
+      "id": "multilingual-content",
+      "source": "The public directory shall provide English and Hindi labels and content when an approved translation exists. The language control preserves the current page when possible. Missing translations display the approved fallback language and identify that fallback accessibly. Editors can see which entries need translation review. Translation approval and publication are governed by an external content workflow.",
+      "expected_screens": ["Public directory", "Translation review queue"],
+      "expected_journeys": ["Switch language while retaining page context", "Use an approved fallback for missing text", "Identify entries needing review"],
+      "external_obligations": ["Translation approval and publication"],
+      "forbidden_features": ["Invented approved translations", "Automatic publishing"]
+    },
+    {
+      "id": "document-request",
+      "source": "DR-01: A requester can view document categories and eligibility guidance. DR-02: A request form captures applicant name, selected category and a reason. DR-03: The form shows field-level errors and preserves entered data after correction. DR-04: A successful mock submission displays a tracking reference and current status. DR-05: Users can look up a request by its reference. Identity verification and authoritative records are provided by external services.",
+      "expected_screens": ["Document categories", "Request form", "Request status lookup"],
+      "expected_journeys": ["Read category guidance", "Submit invalid form and correct it", "Submit request and show reference", "Look up request status"],
+      "external_obligations": ["Identity verification", "Authoritative records"],
+      "forbidden_features": ["Real identity verification", "Backend records service"]
+    },
+    {
+      "id": "support-case",
+      "source": "SC-1: A customer can find answers by searching support articles. SC-2: If no article resolves the issue, the customer can submit a case with a category, booking reference and description. SC-3: A successful submission displays a case number. SC-4: Support staff can filter the case queue by status and open a case. SC-5: Staff can update a case status and enter a resolution note. Customer notifications are delivered by a separate messaging service.",
+      "expected_screens": ["Support search", "Case form", "Staff case queue", "Case detail"],
+      "expected_journeys": ["Search support articles", "Create case and show number", "Filter staff queue", "Update status and note"],
+      "external_obligations": ["Customer notification delivery"],
+      "forbidden_features": ["Real messaging service", "Unrequested refund workflow"]
+    }
+  ]
+}

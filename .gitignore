@@ -1,0 +1,53 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python cache and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# JavaScript dependencies and build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Local application data and temporary work
+workspaces/
+backups/
+tmp/
+_backup_before_*/
+
+# Keep the committed SRS benchmark corpus; ignore local run evidence
+standards-review/*
+!standards-review/benchmarks/
+standards-review/benchmarks/*
+!standards-review/benchmarks/corpus.json
+
+# Local logs, generated archives, and visual verification output
+/*.log
+/*.zip
+/Docker Desktop Installer.exe
+/asset-verification.json
+/clean-generated-preview.png
+/dbim-*.png
+/failed-preview.html
+/failed-run-debug.json
+/identity-*.json
+/identity-*.png
+/implementation-verification.json
+/live-preview.png
+/public-info-recovered.png
+/retry-run-id.txt
+/RUN.txt
+/screen-fix-verification.json
+/setup-sample-output.zip
+/setup-technology.png
+/setup-verification.json
+/ui-verification.json
+/verification-*.svg
+/visual-verification.json

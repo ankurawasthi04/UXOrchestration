@@ -1,0 +1,14 @@
+{
+  "repository_version": "2026-10-07.3",
+  "graph_nodes": 79,
+  "graph_edges": 266,
+  "graph_references": "passed",
+  "evidence_checksums": "passed",
+  "backend_bundle_matches_authoring_repository": true,
+  "selection_fixtures": 11,
+  "selection_benchmark": "passed",
+  "standard_mode_isolation": "passed",
+  "explorer_javascript_syntax": "passed",
+  "explorer_browser_validation": "not performed: in-app browser blocks local file protocol; no bypass attempted",
+  "generation_scope": "Advisory model-generation context; no claim of complete production layouts or compliance."
+}

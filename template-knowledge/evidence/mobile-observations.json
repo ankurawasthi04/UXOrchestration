@@ -1,0 +1,52 @@
+[
+  {
+    "site": "isro",
+    "checked_at": "2026-10-07",
+    "kind": "observation-not-standard",
+    "bodyFont": "Helvetica, \"Verdana Arial\", sans-serif",
+    "bodyFontSize": "16px",
+    "documentWidth": 375,
+    "h1": [
+      {
+        "size": "14px",
+        "text": "भारतीय अंतरिक्ष अनुसंधान संगठन"
+      },
+      {
+        "size": "14px",
+        "text": "Indian Space Research Organisation"
+      }
+    ],
+    "url": "https://www.isro.gov.in/",
+    "viewport": 390,
+    "note": "Language dialog dismissed; layout sample only, not an accessibility audit"
+  },
+  {
+    "site": "passport",
+    "checked_at": "2026-10-07",
+    "kind": "observation-not-standard",
+    "bodyFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+    "bodyFontSize": "14px",
+    "documentWidth": 385,
+    "h1": [],
+    "url": "https://www.passportindia.gov.in/psp",
+    "viewport": 390,
+    "note": "Visible quick-link row clipping and bottom horizontal scrollbar require further review; DOM width alone is insufficient"
+  },
+  {
+    "site": "myscheme",
+    "checked_at": "2026-10-07",
+    "kind": "observation-not-standard",
+    "bodyFont": "Mulish, system-ui, sans-serif",
+    "bodyFontSize": "16px",
+    "documentWidth": 376,
+    "h1": [
+      {
+        "size": "16px",
+        "text": ""
+      }
+    ],
+    "url": "https://www.myscheme.gov.in/",
+    "viewport": 390,
+    "note": "Category section still loading in captured sample; search/header crowding requires review"
+  }
+]

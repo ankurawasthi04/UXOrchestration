@@ -1,0 +1,13 @@
+{
+  "url": "https://www.indiapost.gov.in/media/brochures",
+  "reviewed_at": "2026-10-07",
+  "scope": "Public document search only; no file downloaded",
+  "query_test": {
+    "query": "eOffice",
+    "observed": "S.No\tTitle\tCategory\tSize\tFormat\tAction\n1\teOffice\tDigital\t4 MB\tPDF\t\nView\nEnglish version"
+  },
+  "empty_test": {
+    "query": "no-matching-brochure",
+    "observed": "No Brochures found\n\nTry adjusting your search query or filter category."
+  }
+}

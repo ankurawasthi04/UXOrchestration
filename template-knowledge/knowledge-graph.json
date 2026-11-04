@@ -1,0 +1,2139 @@
+{
+  "version": "2026-10-19.1",
+  "nodes": [
+    {
+      "id": "india",
+      "type": "website",
+      "label": "National Portal of India",
+      "url": "https://www.india.gov.in/"
+    },
+    {
+      "id": "meity",
+      "type": "website",
+      "label": "Ministry of Electronics and Information Technology",
+      "url": "https://www.meity.gov.in/"
+    },
+    {
+      "id": "education",
+      "type": "website",
+      "label": "Ministry of Education",
+      "url": "https://www.education.gov.in/"
+    },
+    {
+      "id": "nic",
+      "type": "website",
+      "label": "National Informatics Centre",
+      "url": "https://www.nic.gov.in/"
+    },
+    {
+      "id": "myscheme",
+      "type": "website",
+      "label": "myScheme",
+      "url": "https://www.myscheme.gov.in/"
+    },
+    {
+      "id": "passport",
+      "type": "website",
+      "label": "Passport Seva",
+      "url": "https://www.passportindia.gov.in/psp"
+    },
+    {
+      "id": "isro",
+      "type": "website",
+      "label": "Indian Space Research Organisation",
+      "url": "https://www.isro.gov.in/"
+    },
+    {
+      "id": "pib",
+      "type": "website",
+      "label": "Press Information Bureau",
+      "url": "https://www.pib.gov.in/"
+    },
+    {
+      "id": "mha",
+      "type": "website",
+      "label": "Ministry of Home Affairs",
+      "url": "https://xn--i1b5bzbybhfo5c8b4bxh.xn--11b7cb3a6a.xn--h2brj9c/"
+    },
+    {
+      "id": "ayush",
+      "type": "website",
+      "label": "Ministry of Ayush",
+      "url": "https://ayush.gov.in/"
+    },
+    {
+      "id": "culture",
+      "type": "website",
+      "label": "Ministry of Culture",
+      "url": "https://culture.gov.in/"
+    },
+    {
+      "id": "indiapost",
+      "type": "website",
+      "label": "India Post",
+      "url": "https://www.indiapost.gov.in/media/brochures"
+    },
+    {
+      "id": "india-home",
+      "type": "page",
+      "label": "portal-home",
+      "url": "https://www.india.gov.in/"
+    },
+    {
+      "id": "india-directory",
+      "type": "page",
+      "label": "directory",
+      "url": "https://www.india.gov.in/directory/whos-who"
+    },
+    {
+      "id": "meity-home",
+      "type": "page",
+      "label": "ministry-home",
+      "url": "https://www.xn--m1bdba5a7gresc7dsa.xn--11b7cb3a6a.xn--h2brj9c/"
+    },
+    {
+      "id": "education-home",
+      "type": "page",
+      "label": "department-gateway",
+      "url": "https://www.education.gov.in/"
+    },
+    {
+      "id": "nic-home",
+      "type": "page",
+      "label": "institution-home",
+      "url": "https://www.nic.gov.in/"
+    },
+    {
+      "id": "nic-service",
+      "type": "page",
+      "label": "service-detail",
+      "url": "https://www.nic.gov.in/service/national-cloud/"
+    },
+    {
+      "id": "nic-contact",
+      "type": "page",
+      "label": "contact",
+      "url": "https://www.nic.gov.in/contact-us/"
+    },
+    {
+      "id": "nic-policies",
+      "type": "page",
+      "label": "policy",
+      "url": "https://www.nic.gov.in/website-policies/"
+    },
+    {
+      "id": "myscheme-home",
+      "type": "page",
+      "label": "scheme-home",
+      "url": "https://www.myscheme.gov.in/"
+    },
+    {
+      "id": "myscheme-find",
+      "type": "page",
+      "label": "guided-discovery",
+      "url": "https://www.myscheme.gov.in/find-scheme"
+    },
+    {
+      "id": "myscheme-about",
+      "type": "page",
+      "label": "about",
+      "url": "https://www.myscheme.gov.in/about"
+    },
+    {
+      "id": "passport-home",
+      "type": "page",
+      "label": "service-home",
+      "url": "https://www.passportindia.gov.in/psp"
+    },
+    {
+      "id": "isro-home",
+      "type": "page",
+      "label": "research-home",
+      "url": "https://www.isro.gov.in/"
+    },
+    {
+      "id": "isro-careers",
+      "type": "page",
+      "label": "recruitment",
+      "url": "https://www.isro.gov.in/Careers.html"
+    },
+    {
+      "id": "isro-mission",
+      "type": "page",
+      "label": "project-detail",
+      "url": "https://www.isro.gov.in/Mission_GSLVF17.html"
+    },
+    {
+      "id": "pib-home",
+      "type": "page",
+      "label": "news-home",
+      "url": "https://www.pib.gov.in/"
+    },
+    {
+      "id": "pib-releases",
+      "type": "page",
+      "label": "news-list",
+      "url": "https://www.pib.gov.in/allRel.aspx?reg=3&lang=1"
+    },
+    {
+      "id": "mha-home",
+      "type": "page",
+      "label": "ministry-home",
+      "url": "https://xn--i1b5bzbybhfo5c8b4bxh.xn--11b7cb3a6a.xn--h2brj9c/"
+    },
+    {
+      "id": "ayush-home",
+      "type": "page",
+      "label": "ministry-home",
+      "url": "https://ayush.gov.in/"
+    },
+    {
+      "id": "culture-home",
+      "type": "page",
+      "label": "ministry-home",
+      "url": "https://culture.gov.in/"
+    },
+    {
+      "id": "myscheme-detail",
+      "type": "page",
+      "label": "scheme-detail",
+      "url": "https://www.myscheme.gov.in/schemes/csss-cus"
+    },
+    {
+      "id": "myscheme-faq",
+      "type": "page",
+      "label": "faq",
+      "url": "https://www.myscheme.gov.in/faqs"
+    },
+    {
+      "id": "isro-tenders",
+      "type": "page",
+      "label": "tender-list",
+      "url": "https://www.isro.gov.in/Tenders.html"
+    },
+    {
+      "id": "nic-sitemap",
+      "type": "page",
+      "label": "sitemap",
+      "url": "https://www.nic.gov.in/site-map/"
+    },
+    {
+      "id": "indiapost-brochures",
+      "type": "page",
+      "label": "document-library",
+      "url": "https://www.indiapost.gov.in/media/brochures"
+    },
+    {
+      "id": "pattern:identity",
+      "type": "pattern",
+      "label": "Government identity lockup"
+    },
+    {
+      "id": "pattern:search",
+      "type": "pattern",
+      "label": "Site search"
+    },
+    {
+      "id": "pattern:navigation",
+      "type": "pattern",
+      "label": "Grouped navigation"
+    },
+    {
+      "id": "pattern:task-links",
+      "type": "pattern",
+      "label": "Primary task shortcuts"
+    },
+    {
+      "id": "pattern:department-cards",
+      "type": "pattern",
+      "label": "Department gateway"
+    },
+    {
+      "id": "pattern:hero",
+      "type": "pattern",
+      "label": "Campaign or service hero"
+    },
+    {
+      "id": "pattern:announcements",
+      "type": "pattern",
+      "label": "Announcements and notices"
+    },
+    {
+      "id": "pattern:personas",
+      "type": "pattern",
+      "label": "Audience entry points"
+    },
+    {
+      "id": "pattern:catalog",
+      "type": "pattern",
+      "label": "Service catalogue"
+    },
+    {
+      "id": "pattern:service-detail",
+      "type": "pattern",
+      "label": "Service explanation"
+    },
+    {
+      "id": "pattern:guided-discovery",
+      "type": "pattern",
+      "label": "Guided questions"
+    },
+    {
+      "id": "pattern:process",
+      "type": "pattern",
+      "label": "Process explanation"
+    },
+    {
+      "id": "pattern:faq",
+      "type": "pattern",
+      "label": "Questions and answers"
+    },
+    {
+      "id": "pattern:news-filters",
+      "type": "pattern",
+      "label": "Filtered release list"
+    },
+    {
+      "id": "pattern:article",
+      "type": "pattern",
+      "label": "Long-form project/article detail"
+    },
+    {
+      "id": "pattern:attachments",
+      "type": "pattern",
+      "label": "Download metadata"
+    },
+    {
+      "id": "pattern:recruitment",
+      "type": "pattern",
+      "label": "Recruitment notices"
+    },
+    {
+      "id": "pattern:directory",
+      "type": "pattern",
+      "label": "Directory and contact navigation"
+    },
+    {
+      "id": "pattern:contact",
+      "type": "pattern",
+      "label": "Organisation and service support"
+    },
+    {
+      "id": "pattern:policy",
+      "type": "pattern",
+      "label": "Policy reading page"
+    },
+    {
+      "id": "pattern:footer",
+      "type": "pattern",
+      "label": "Support and ownership footer"
+    },
+    {
+      "id": "pattern:media-control",
+      "type": "pattern",
+      "label": "Motion controls"
+    },
+    {
+      "id": "pattern:ministry-profile",
+      "type": "pattern",
+      "label": "Ministry overview and leadership"
+    },
+    {
+      "id": "pattern:offering-tabs",
+      "type": "pattern",
+      "label": "Tabbed public offerings"
+    },
+    {
+      "id": "pattern:recent-documents",
+      "type": "pattern",
+      "label": "Recent documents and publications"
+    },
+    {
+      "id": "pattern:important-links",
+      "type": "pattern",
+      "label": "Important and related links"
+    },
+    {
+      "id": "pattern:social-media",
+      "type": "pattern",
+      "label": "Official social and video feeds"
+    },
+    {
+      "id": "pattern:scheme-sections",
+      "type": "pattern",
+      "label": "Scheme detail sections"
+    },
+    {
+      "id": "pattern:tender-records",
+      "type": "pattern",
+      "label": "Tender and corrigendum records"
+    },
+    {
+      "id": "pattern:document-library",
+      "type": "pattern",
+      "label": "Document library filters"
+    },
+    {
+      "id": "pattern:sitemap-tree",
+      "type": "pattern",
+      "label": "Hierarchical sitemap"
+    },
+    {
+      "id": "pattern:utility-ribbon",
+      "type": "pattern",
+      "label": "Top utility ribbon"
+    },
+    {
+      "id": "pattern:language-options",
+      "type": "pattern",
+      "label": "Language control and translated routes"
+    },
+    {
+      "id": "template:ministry-home",
+      "type": "template",
+      "label": "Ministry information homepage"
+    },
+    {
+      "id": "template:portal-home",
+      "type": "template",
+      "label": "Citizen information portal"
+    },
+    {
+      "id": "template:department-gateway",
+      "type": "template",
+      "label": "Department gateway"
+    },
+    {
+      "id": "template:scheme-discovery",
+      "type": "template",
+      "label": "Scheme discovery and guidance"
+    },
+    {
+      "id": "template:service-home",
+      "type": "template",
+      "label": "Transactional service entry"
+    },
+    {
+      "id": "template:service-detail",
+      "type": "template",
+      "label": "Service catalogue and detail"
+    },
+    {
+      "id": "template:news-list",
+      "type": "template",
+      "label": "News and release listing"
+    },
+    {
+      "id": "template:research-detail",
+      "type": "template",
+      "label": "Research or project detail"
+    },
+    {
+      "id": "template:recruitment",
+      "type": "template",
+      "label": "Recruitment and opportunities"
+    },
+    {
+      "id": "template:directory-contact",
+      "type": "template",
+      "label": "Directory and contact"
+    },
+    {
+      "id": "template:policy",
+      "type": "template",
+      "label": "Policy and governance page"
+    },
+    {
+      "id": "template:help-faq",
+      "type": "template",
+      "label": "Help and FAQs"
+    },
+    {
+      "id": "template:scheme-detail",
+      "type": "template",
+      "label": "Scheme detail and application guidance"
+    },
+    {
+      "id": "template:tender-list",
+      "type": "template",
+      "label": "Tenders and procurement notices"
+    },
+    {
+      "id": "template:document-library",
+      "type": "template",
+      "label": "Documents and downloads"
+    },
+    {
+      "id": "template:sitemap",
+      "type": "template",
+      "label": "Hierarchical sitemap"
+    },
+    {
+      "id": "standard:DBIM 5.4",
+      "type": "external-standard-section",
+      "label": "DBIM 5.4",
+      "status": "section reference; not a rule-ID mapping"
+    },
+    {
+      "id": "standard:DBIM 5.6",
+      "type": "external-standard-section",
+      "label": "DBIM 5.6",
+      "status": "section reference; not a rule-ID mapping"
+    },
+    {
+      "id": "standard:GIGW 5.1.1",
+      "type": "external-standard-section",
+      "label": "GIGW 5.1.1",
+      "status": "section reference; not a rule-ID mapping"
+    },
+    {
+      "id": "standard:GIGW 5.1.2",
+      "type": "external-standard-section",
+      "label": "GIGW 5.1.2",
+      "status": "section reference; not a rule-ID mapping"
+    }
+  ],
+  "edges": [
+    {
+      "source": "india",
+      "target": "india-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "india",
+      "target": "india-directory",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "meity",
+      "target": "meity-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "education",
+      "target": "education-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "nic",
+      "target": "nic-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "nic",
+      "target": "nic-service",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "nic",
+      "target": "nic-contact",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "nic",
+      "target": "nic-policies",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "myscheme",
+      "target": "myscheme-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "myscheme",
+      "target": "myscheme-find",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "myscheme",
+      "target": "myscheme-about",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "passport",
+      "target": "passport-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "isro",
+      "target": "isro-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "isro",
+      "target": "isro-careers",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "isro",
+      "target": "isro-mission",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "pib",
+      "target": "pib-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "pib",
+      "target": "pib-releases",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "mha",
+      "target": "mha-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "ayush",
+      "target": "ayush-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "culture",
+      "target": "culture-home",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "myscheme",
+      "target": "myscheme-detail",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "myscheme",
+      "target": "myscheme-faq",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "isro",
+      "target": "isro-tenders",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "nic",
+      "target": "nic-sitemap",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "indiapost",
+      "target": "indiapost-brochures",
+      "relation": "has-reviewed-page"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:identity",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:identity",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:identity",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:identity",
+      "relation": "evidences"
+    },
+    {
+      "source": "education-home",
+      "target": "pattern:identity",
+      "relation": "evidences"
+    },
+    {
+      "source": "passport-home",
+      "target": "pattern:identity",
+      "relation": "evidences"
+    },
+    {
+      "source": "india-home",
+      "target": "pattern:search",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:search",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:search",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:search",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:search",
+      "relation": "evidences"
+    },
+    {
+      "source": "nic-home",
+      "target": "pattern:search",
+      "relation": "evidences"
+    },
+    {
+      "source": "nic-home",
+      "target": "pattern:navigation",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:navigation",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:navigation",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:navigation",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:navigation",
+      "relation": "evidences"
+    },
+    {
+      "source": "passport-home",
+      "target": "pattern:task-links",
+      "relation": "evidences"
+    },
+    {
+      "source": "india-home",
+      "target": "pattern:task-links",
+      "relation": "evidences"
+    },
+    {
+      "source": "education-home",
+      "target": "pattern:department-cards",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:hero",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:hero",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:hero",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:hero",
+      "relation": "evidences"
+    },
+    {
+      "source": "passport-home",
+      "target": "pattern:hero",
+      "relation": "evidences"
+    },
+    {
+      "source": "myscheme-home",
+      "target": "pattern:hero",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:announcements",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:announcements",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:announcements",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:announcements",
+      "relation": "evidences"
+    },
+    {
+      "source": "passport-home",
+      "target": "pattern:announcements",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-home",
+      "target": "pattern:announcements",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:personas",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:personas",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:personas",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:personas",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-home",
+      "target": "pattern:personas",
+      "relation": "evidences"
+    },
+    {
+      "source": "nic-home",
+      "target": "pattern:catalog",
+      "relation": "evidences"
+    },
+    {
+      "source": "passport-home",
+      "target": "pattern:catalog",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:catalog",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:catalog",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:catalog",
+      "relation": "evidences"
+    },
+    {
+      "source": "nic-service",
+      "target": "pattern:service-detail",
+      "relation": "evidences"
+    },
+    {
+      "source": "myscheme-find",
+      "target": "pattern:guided-discovery",
+      "relation": "evidences"
+    },
+    {
+      "source": "myscheme-home",
+      "target": "pattern:process",
+      "relation": "evidences"
+    },
+    {
+      "source": "myscheme-home",
+      "target": "pattern:faq",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-careers",
+      "target": "pattern:faq",
+      "relation": "evidences"
+    },
+    {
+      "source": "pib-releases",
+      "target": "pattern:news-filters",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-mission",
+      "target": "pattern:article",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-mission",
+      "target": "pattern:attachments",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-careers",
+      "target": "pattern:attachments",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-careers",
+      "target": "pattern:recruitment",
+      "relation": "evidences"
+    },
+    {
+      "source": "india-directory",
+      "target": "pattern:directory",
+      "relation": "evidences"
+    },
+    {
+      "source": "nic-contact",
+      "target": "pattern:directory",
+      "relation": "evidences"
+    },
+    {
+      "source": "nic-contact",
+      "target": "pattern:contact",
+      "relation": "evidences"
+    },
+    {
+      "source": "passport-home",
+      "target": "pattern:contact",
+      "relation": "evidences"
+    },
+    {
+      "source": "nic-policies",
+      "target": "pattern:policy",
+      "relation": "evidences"
+    },
+    {
+      "source": "nic-contact",
+      "target": "pattern:footer",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:footer",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:footer",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:footer",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:footer",
+      "relation": "evidences"
+    },
+    {
+      "source": "passport-home",
+      "target": "pattern:footer",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:media-control",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:media-control",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:media-control",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:media-control",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-home",
+      "target": "pattern:media-control",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:ministry-profile",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:ministry-profile",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:ministry-profile",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:ministry-profile",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:offering-tabs",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:offering-tabs",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:offering-tabs",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:recent-documents",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:recent-documents",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:recent-documents",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:important-links",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:important-links",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:important-links",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:important-links",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:social-media",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:social-media",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:social-media",
+      "relation": "evidences"
+    },
+    {
+      "source": "myscheme-detail",
+      "target": "pattern:scheme-sections",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-tenders",
+      "target": "pattern:tender-records",
+      "relation": "evidences"
+    },
+    {
+      "source": "indiapost-brochures",
+      "target": "pattern:document-library",
+      "relation": "evidences"
+    },
+    {
+      "source": "nic-sitemap",
+      "target": "pattern:sitemap-tree",
+      "relation": "evidences"
+    },
+    {
+      "source": "pib-releases",
+      "target": "pattern:utility-ribbon",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-home",
+      "target": "pattern:utility-ribbon",
+      "relation": "evidences"
+    },
+    {
+      "source": "passport-home",
+      "target": "pattern:utility-ribbon",
+      "relation": "evidences"
+    },
+    {
+      "source": "indiapost-brochures",
+      "target": "pattern:utility-ribbon",
+      "relation": "evidences"
+    },
+    {
+      "source": "nic-home",
+      "target": "pattern:utility-ribbon",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:utility-ribbon",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:utility-ribbon",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:utility-ribbon",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:utility-ribbon",
+      "relation": "evidences"
+    },
+    {
+      "source": "pib-releases",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "isro-home",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "mha-home",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "ayush-home",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "culture-home",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "education-home",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "myscheme-home",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "passport-home",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "india-home",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "indiapost-brochures",
+      "target": "pattern:language-options",
+      "relation": "evidences"
+    },
+    {
+      "source": "meity-home",
+      "target": "template:ministry-home",
+      "relation": "informs"
+    },
+    {
+      "source": "mha-home",
+      "target": "template:ministry-home",
+      "relation": "informs"
+    },
+    {
+      "source": "ayush-home",
+      "target": "template:ministry-home",
+      "relation": "informs"
+    },
+    {
+      "source": "culture-home",
+      "target": "template:ministry-home",
+      "relation": "informs"
+    },
+    {
+      "source": "nic-home",
+      "target": "template:ministry-home",
+      "relation": "informs"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:search",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:hero",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:announcements",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:ministry-profile",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:offering-tabs",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:catalog",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:recent-documents",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:task-links",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:personas",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:important-links",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:ministry-home",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "india-home",
+      "target": "template:portal-home",
+      "relation": "informs"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "pattern:search",
+      "relation": "composes"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "pattern:task-links",
+      "relation": "composes"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "pattern:catalog",
+      "relation": "composes"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "pattern:directory",
+      "relation": "composes"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:portal-home",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "education-home",
+      "target": "template:department-gateway",
+      "relation": "informs"
+    },
+    {
+      "source": "template:department-gateway",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:department-gateway",
+      "target": "pattern:search",
+      "relation": "composes"
+    },
+    {
+      "source": "template:department-gateway",
+      "target": "pattern:department-cards",
+      "relation": "composes"
+    },
+    {
+      "source": "template:department-gateway",
+      "target": "pattern:contact",
+      "relation": "composes"
+    },
+    {
+      "source": "template:department-gateway",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:department-gateway",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:department-gateway",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:department-gateway",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:department-gateway",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "myscheme-home",
+      "target": "template:scheme-discovery",
+      "relation": "informs"
+    },
+    {
+      "source": "myscheme-find",
+      "target": "template:scheme-discovery",
+      "relation": "informs"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "pattern:search",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "pattern:hero",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "pattern:guided-discovery",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "pattern:catalog",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "pattern:process",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "pattern:faq",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:scheme-discovery",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "passport-home",
+      "target": "template:service-home",
+      "relation": "informs"
+    },
+    {
+      "source": "template:service-home",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-home",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-home",
+      "target": "pattern:hero",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-home",
+      "target": "pattern:task-links",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-home",
+      "target": "pattern:catalog",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-home",
+      "target": "pattern:announcements",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-home",
+      "target": "pattern:contact",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-home",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-home",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:service-home",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:service-home",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:service-home",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "nic-home",
+      "target": "template:service-detail",
+      "relation": "informs"
+    },
+    {
+      "source": "nic-service",
+      "target": "template:service-detail",
+      "relation": "informs"
+    },
+    {
+      "source": "passport-home",
+      "target": "template:service-detail",
+      "relation": "informs"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "pattern:catalog",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "pattern:service-detail",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "pattern:attachments",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "pattern:contact",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:service-detail",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "pib-releases",
+      "target": "template:news-list",
+      "relation": "informs"
+    },
+    {
+      "source": "pib-home",
+      "target": "template:news-list",
+      "relation": "informs"
+    },
+    {
+      "source": "template:news-list",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:news-list",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:news-list",
+      "target": "pattern:news-filters",
+      "relation": "composes"
+    },
+    {
+      "source": "template:news-list",
+      "target": "pattern:announcements",
+      "relation": "composes"
+    },
+    {
+      "source": "template:news-list",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:news-list",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:news-list",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:news-list",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:news-list",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "isro-home",
+      "target": "template:research-detail",
+      "relation": "informs"
+    },
+    {
+      "source": "isro-mission",
+      "target": "template:research-detail",
+      "relation": "informs"
+    },
+    {
+      "source": "template:research-detail",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:research-detail",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:research-detail",
+      "target": "pattern:article",
+      "relation": "composes"
+    },
+    {
+      "source": "template:research-detail",
+      "target": "pattern:attachments",
+      "relation": "composes"
+    },
+    {
+      "source": "template:research-detail",
+      "target": "pattern:contact",
+      "relation": "composes"
+    },
+    {
+      "source": "template:research-detail",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:research-detail",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:research-detail",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:research-detail",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:research-detail",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "isro-careers",
+      "target": "template:recruitment",
+      "relation": "informs"
+    },
+    {
+      "source": "template:recruitment",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:recruitment",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:recruitment",
+      "target": "pattern:recruitment",
+      "relation": "composes"
+    },
+    {
+      "source": "template:recruitment",
+      "target": "pattern:attachments",
+      "relation": "composes"
+    },
+    {
+      "source": "template:recruitment",
+      "target": "pattern:faq",
+      "relation": "composes"
+    },
+    {
+      "source": "template:recruitment",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:recruitment",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:recruitment",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:recruitment",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:recruitment",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "india-directory",
+      "target": "template:directory-contact",
+      "relation": "informs"
+    },
+    {
+      "source": "nic-contact",
+      "target": "template:directory-contact",
+      "relation": "informs"
+    },
+    {
+      "source": "template:directory-contact",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:directory-contact",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:directory-contact",
+      "target": "pattern:directory",
+      "relation": "composes"
+    },
+    {
+      "source": "template:directory-contact",
+      "target": "pattern:contact",
+      "relation": "composes"
+    },
+    {
+      "source": "template:directory-contact",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:directory-contact",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:directory-contact",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:directory-contact",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:directory-contact",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "nic-policies",
+      "target": "template:policy",
+      "relation": "informs"
+    },
+    {
+      "source": "template:policy",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:policy",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:policy",
+      "target": "pattern:policy",
+      "relation": "composes"
+    },
+    {
+      "source": "template:policy",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:policy",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:policy",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:policy",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:policy",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "myscheme-home",
+      "target": "template:help-faq",
+      "relation": "informs"
+    },
+    {
+      "source": "isro-careers",
+      "target": "template:help-faq",
+      "relation": "informs"
+    },
+    {
+      "source": "nic-contact",
+      "target": "template:help-faq",
+      "relation": "informs"
+    },
+    {
+      "source": "template:help-faq",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:help-faq",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:help-faq",
+      "target": "pattern:faq",
+      "relation": "composes"
+    },
+    {
+      "source": "template:help-faq",
+      "target": "pattern:process",
+      "relation": "composes"
+    },
+    {
+      "source": "template:help-faq",
+      "target": "pattern:contact",
+      "relation": "composes"
+    },
+    {
+      "source": "template:help-faq",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:help-faq",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:help-faq",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:help-faq",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:help-faq",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "myscheme-detail",
+      "target": "template:scheme-detail",
+      "relation": "informs"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "pattern:scheme-sections",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "pattern:attachments",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "pattern:faq",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "pattern:contact",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:scheme-detail",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "isro-tenders",
+      "target": "template:tender-list",
+      "relation": "informs"
+    },
+    {
+      "source": "template:tender-list",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:tender-list",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:tender-list",
+      "target": "pattern:tender-records",
+      "relation": "composes"
+    },
+    {
+      "source": "template:tender-list",
+      "target": "pattern:attachments",
+      "relation": "composes"
+    },
+    {
+      "source": "template:tender-list",
+      "target": "pattern:contact",
+      "relation": "composes"
+    },
+    {
+      "source": "template:tender-list",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:tender-list",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:tender-list",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:tender-list",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:tender-list",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "indiapost-brochures",
+      "target": "template:document-library",
+      "relation": "informs"
+    },
+    {
+      "source": "template:document-library",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:document-library",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:document-library",
+      "target": "pattern:document-library",
+      "relation": "composes"
+    },
+    {
+      "source": "template:document-library",
+      "target": "pattern:attachments",
+      "relation": "composes"
+    },
+    {
+      "source": "template:document-library",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:document-library",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:document-library",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:document-library",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:document-library",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "nic-sitemap",
+      "target": "template:sitemap",
+      "relation": "informs"
+    },
+    {
+      "source": "template:sitemap",
+      "target": "pattern:identity",
+      "relation": "composes"
+    },
+    {
+      "source": "template:sitemap",
+      "target": "pattern:navigation",
+      "relation": "composes"
+    },
+    {
+      "source": "template:sitemap",
+      "target": "pattern:sitemap-tree",
+      "relation": "composes"
+    },
+    {
+      "source": "template:sitemap",
+      "target": "pattern:footer",
+      "relation": "composes"
+    },
+    {
+      "source": "template:sitemap",
+      "target": "standard:DBIM 5.4",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:sitemap",
+      "target": "standard:DBIM 5.6",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:sitemap",
+      "target": "standard:GIGW 5.1.1",
+      "relation": "subject-to-applicability-review"
+    },
+    {
+      "source": "template:sitemap",
+      "target": "standard:GIGW 5.1.2",
+      "relation": "subject-to-applicability-review"
+    }
+  ],
+  "authority": "Advisory reference repository; no normative website-derived rules."
+}

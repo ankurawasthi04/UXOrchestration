@@ -1,0 +1,8 @@
+/* Preview-only mapping to sourced DBIM semantic tokens. The app injects its selected palette. */
+:root {
+  --primary: #162F6A;
+  --surface: #FFFFFF;
+  --ink: #150202;
+  --soft: #D2DFFF;
+  --muted: #214AAB;
+}

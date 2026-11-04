@@ -1,0 +1,781 @@
+{
+  "reviewed_at": "2026-10-07",
+  "classification": "observed-pattern",
+  "normative": false,
+  "method": "Read-only browser header review at 1280px; DOM labels and vertical positions support observations, not prescribed dimensions.",
+  "limitations": [
+    "Controls were observed, not functionally tested.",
+    "Absence from the sampled top region is not proof of absence across a website.",
+    "Translation widget availability is not proof of reviewed translated content."
+  ],
+  "sites": [
+    {
+      "site": "pib",
+      "reviewed_at": "2026-10-07",
+      "scope": "Visible top controls; observation, not a standards audit",
+      "controls": [
+        {
+          "label": "Skip to Content",
+          "top": 6,
+          "type": "a"
+        },
+        {
+          "label": "Home",
+          "top": 14,
+          "type": "a"
+        },
+        {
+          "label": "Subscribe Release Form",
+          "top": 14,
+          "type": "a"
+        },
+        {
+          "label": "View RSS Feeds",
+          "top": 14,
+          "type": "a"
+        },
+        {
+          "label": "Accessibility Statement",
+          "top": 21,
+          "type": "a"
+        },
+        {
+          "label": "Screen Reader Access",
+          "top": 21,
+          "type": "a"
+        },
+        {
+          "label": "Region Selection",
+          "top": 21,
+          "type": "select"
+        },
+        {
+          "label": "Language Selection",
+          "top": 21,
+          "type": "select"
+        },
+        {
+          "label": "Change Font Size",
+          "top": 14,
+          "type": "a"
+        },
+        {
+          "label": "Color Theme",
+          "top": 14,
+          "type": "a"
+        },
+        {
+          "label": "Search",
+          "top": 14,
+          "type": "input"
+        },
+        {
+          "label": "Search",
+          "top": 14,
+          "type": "button"
+        },
+        {
+          "label": "Sitemap",
+          "top": 14,
+          "type": "a"
+        },
+        {
+          "label": "Indian Emblem",
+          "top": 78,
+          "type": "a"
+        },
+        {
+          "label": "Press Information Bureau",
+          "top": 77,
+          "type": "a"
+        },
+        {
+          "label": "Home",
+          "top": 180,
+          "type": "a"
+        },
+        {
+          "label": "About Us",
+          "top": 180,
+          "type": "a"
+        },
+        {
+          "label": "Press Releases",
+          "top": 180,
+          "type": "a"
+        },
+        {
+          "label": "Gallery",
+          "top": 180,
+          "type": "a"
+        },
+        {
+          "label": "Research Unit",
+          "top": 180,
+          "type": "a"
+        },
+        {
+          "label": "Media Facilitation",
+          "top": 180,
+          "type": "a"
+        },
+        {
+          "label": "Archives",
+          "top": 180,
+          "type": "a"
+        },
+        {
+          "label": "Fact Check Unit",
+          "top": 180,
+          "type": "a"
+        }
+      ],
+      "url": "https://www.pib.gov.in/allRel.aspx?reg=3&lang=1",
+      "viewport": 1280
+    },
+    {
+      "site": "isro",
+      "reviewed_at": "2026-10-07",
+      "scope": "Visible top controls; observation, not a standards audit",
+      "controls": [
+        {
+          "label": "English",
+          "top": 11,
+          "type": "a"
+        },
+        {
+          "label": "Hindi",
+          "top": 13,
+          "type": "a"
+        },
+        {
+          "label": "Sitemap",
+          "top": 11,
+          "type": "a"
+        },
+        {
+          "label": "Contact Us",
+          "top": 11,
+          "type": "a"
+        },
+        {
+          "label": "Feedback",
+          "top": 11,
+          "type": "a"
+        },
+        {
+          "label": "RTI",
+          "top": 11,
+          "type": "a"
+        },
+        {
+          "label": "Career",
+          "top": 11,
+          "type": "a"
+        },
+        {
+          "label": "Tender",
+          "top": 11,
+          "type": "a"
+        },
+        {
+          "label": "FAQ",
+          "top": 11,
+          "type": "a"
+        },
+        {
+          "label": "Visit ISRO on Facebook",
+          "top": 12,
+          "type": "a"
+        },
+        {
+          "label": "Visit ISRO on X",
+          "top": 12,
+          "type": "a"
+        },
+        {
+          "label": "Visit ISRO on Youtube",
+          "top": 12,
+          "type": "a"
+        },
+        {
+          "label": "Instagram",
+          "top": 12,
+          "type": "a"
+        },
+        {
+          "label": "Font size increase",
+          "top": 12,
+          "type": "a"
+        },
+        {
+          "label": "Normal font size",
+          "top": 12,
+          "type": "a"
+        },
+        {
+          "label": "Font size decrease",
+          "top": 12,
+          "type": "a"
+        },
+        {
+          "label": "Skip to main content",
+          "top": 12,
+          "type": "a"
+        },
+        {
+          "label": "ISRO DOS Home",
+          "top": 2,
+          "type": "a"
+        },
+        {
+          "label": "Government of India",
+          "top": 2,
+          "type": "a"
+        },
+        {
+          "label": "Home",
+          "top": 125,
+          "type": "a"
+        },
+        {
+          "label": "About",
+          "top": 125,
+          "type": "a"
+        },
+        {
+          "label": "Activities",
+          "top": 125,
+          "type": "a"
+        },
+        {
+          "label": "Services",
+          "top": 125,
+          "type": "a"
+        },
+        {
+          "label": "Programmes",
+          "top": 125,
+          "type": "a"
+        },
+        {
+          "label": "Resources",
+          "top": 125,
+          "type": "a"
+        },
+        {
+          "label": "Engagements",
+          "top": 125,
+          "type": "a"
+        },
+        {
+          "label": "Search",
+          "top": 138,
+          "type": "input"
+        },
+        {
+          "label": "Close popup",
+          "top": 233,
+          "type": "button"
+        }
+      ],
+      "url": "https://www.isro.gov.in/",
+      "viewport": 1280
+    },
+    {
+      "site": "indiapost",
+      "reviewed_at": "2026-10-07",
+      "scope": "Visible top controls; observation, not a standards audit",
+      "controls": [
+        {
+          "label": "Skip to main content",
+          "top": 16,
+          "type": "a"
+        },
+        {
+          "label": "भारत सरकार - External site that opens in a new window",
+          "top": 9,
+          "type": "a"
+        },
+        {
+          "label": "Government of India - External site that opens in a new window",
+          "top": 33,
+          "type": "a"
+        },
+        {
+          "label": "Language Translator",
+          "top": 16,
+          "type": "button"
+        },
+        {
+          "label": "Accessibility Links",
+          "top": 12,
+          "type": "button"
+        },
+        {
+          "label": "Open login menu",
+          "top": 16,
+          "type": "button"
+        },
+        {
+          "label": "Department of Posts, Government of India, Ministry of Communications",
+          "top": 73,
+          "type": "a"
+        },
+        {
+          "label": "Search",
+          "top": 124,
+          "type": "input"
+        },
+        {
+          "label": "Swachh Bharath",
+          "top": 107,
+          "type": "a"
+        },
+        {
+          "label": "Digital India",
+          "top": 110,
+          "type": "a"
+        }
+      ],
+      "url": "https://www.indiapost.gov.in/media/brochures",
+      "viewport": 1280
+    },
+    {
+      "site": "nic",
+      "reviewed_at": "2026-10-07",
+      "scope": "Visible top controls; observation, not a standards audit",
+      "controls": [
+        {
+          "label": "Skip to main content",
+          "top": 4,
+          "type": "a"
+        },
+        {
+          "label": "Accessibility Links",
+          "top": 4,
+          "type": "button"
+        },
+        {
+          "label": "Ministry of Electronics and Information Technology - External site that opens in a new win",
+          "top": 1,
+          "type": "a"
+        },
+        {
+          "label": "Go to home",
+          "top": 50,
+          "type": "a"
+        },
+        {
+          "label": "Search",
+          "top": 67,
+          "type": "input"
+        },
+        {
+          "label": "Search",
+          "top": 76,
+          "type": "button"
+        },
+        {
+          "label": "Swach Bharat Abhiyan - External site that opens in a new window",
+          "top": 58,
+          "type": "a"
+        },
+        {
+          "label": "Digital India Power to Empower - External site that opens in a new window",
+          "top": 58,
+          "type": "a"
+        },
+        {
+          "label": "Home",
+          "top": 136,
+          "type": "a"
+        },
+        {
+          "label": "About Us",
+          "top": 136,
+          "type": "a"
+        },
+        {
+          "label": "Offerings",
+          "top": 136,
+          "type": "a"
+        },
+        {
+          "label": "Media",
+          "top": 136,
+          "type": "a"
+        },
+        {
+          "label": "Documents",
+          "top": 136,
+          "type": "a"
+        },
+        {
+          "label": "Connect",
+          "top": 136,
+          "type": "a"
+        },
+        {
+          "label": "External Link that opens in a new window",
+          "top": 184,
+          "type": "a"
+        },
+        {
+          "label": "https://napix.gov.in/ - External site that opens in a new window",
+          "top": 184,
+          "type": "a"
+        },
+        {
+          "label": "Pause",
+          "top": 196,
+          "type": "a"
+        }
+      ],
+      "url": "https://xn--m1bet4hqd2b.xn--11b7cb3a6a.xn--h2brj9c/",
+      "viewport": 1280
+    },
+    {
+      "site": "meity",
+      "reviewed_at": "2026-10-07",
+      "scope": "Visible top controls; observation, not a standards audit",
+      "controls": [
+        {
+          "label": "मुख्य सामग्री पर जाएँ",
+          "top": 62,
+          "type": "a"
+        },
+        {
+          "label": "भाषा अनुवादक",
+          "top": 59,
+          "type": "button"
+        },
+        {
+          "label": "Accessibility panel",
+          "top": 56,
+          "type": "button"
+        },
+        {
+          "label": "भारत सरकार\n\nइलेक्ट्रॉनिकी और सूचना प्रौद्योगिकी मंत्रालय",
+          "top": 10,
+          "type": "a"
+        },
+        {
+          "label": "search",
+          "top": 72,
+          "type": "input"
+        },
+        {
+          "label": "खोजें",
+          "top": 68,
+          "type": "button"
+        },
+        {
+          "label": "3सी456855बी01बीडी15ई42ई99बी93982बी5सी18",
+          "top": 51,
+          "type": "a"
+        },
+        {
+          "label": "मुख्य प्रष्ठ",
+          "top": 121,
+          "type": "a"
+        },
+        {
+          "label": "मंत्रालय\n\nexpand_more",
+          "top": 119,
+          "type": "button"
+        },
+        {
+          "label": "पेशकशें\n\nexpand_more",
+          "top": 119,
+          "type": "button"
+        },
+        {
+          "label": "दस्तावेज़\n\nexpand_more",
+          "top": 119,
+          "type": "button"
+        },
+        {
+          "label": "मीडिया\n\nexpand_more",
+          "top": 119,
+          "type": "button"
+        },
+        {
+          "label": "जुड़ें\n\nexpand_more",
+          "top": 119,
+          "type": "button"
+        },
+        {
+          "label": "Play video: Video",
+          "top": 181,
+          "type": "a"
+        }
+      ],
+      "url": "https://www.xn--m1bdba5a7gresc7dsa.xn--11b7cb3a6a.xn--h2brj9c/",
+      "viewport": 1280
+    },
+    {
+      "site": "education",
+      "reviewed_at": "2026-10-07",
+      "scope": "Visible top controls; observation, not a standards audit",
+      "controls": [
+        {
+          "label": "Skip to main Content",
+          "top": 49,
+          "type": "a"
+        },
+        {
+          "label": "Language Translator",
+          "top": 46,
+          "type": "button"
+        },
+        {
+          "label": "Accessibility panel",
+          "top": 43,
+          "type": "button"
+        },
+        {
+          "label": "Government of India\n\n\nMinistry of Education",
+          "top": 10,
+          "type": "a"
+        },
+        {
+          "label": "search",
+          "top": 43,
+          "type": "input"
+        },
+        {
+          "label": "Search",
+          "top": 39,
+          "type": "button"
+        },
+        {
+          "label": "National Portal Of India",
+          "top": 132,
+          "type": "a"
+        }
+      ],
+      "url": "https://www.education.gov.in/",
+      "viewport": 1280
+    },
+    {
+      "site_id": "myscheme",
+      "controls": [
+        {
+          "label": "Ministry of Electronics and Information Technology",
+          "top": 14,
+          "type": "a"
+        },
+        {
+          "label": "Action Button",
+          "top": 22,
+          "type": "button"
+        },
+        {
+          "label": "Digital India Corporation",
+          "top": 18,
+          "type": "a"
+        },
+        {
+          "label": "Action Button",
+          "top": 12,
+          "type": "button"
+        },
+        {
+          "label": "Sign In",
+          "top": 18,
+          "type": "button"
+        },
+        {
+          "label": "Light Mode",
+          "top": 24,
+          "type": "button"
+        },
+        {
+          "label": "Previous slide",
+          "top": 213,
+          "type": "button"
+        },
+        {
+          "label": "Next slide",
+          "top": 213,
+          "type": "button"
+        },
+        {
+          "label": "Upgrade to latest version",
+          "top": 19,
+          "type": "a"
+        },
+        {
+          "label": "Close main navigation panel",
+          "top": 26,
+          "type": "button"
+        },
+        {
+          "label": "Dismiss upgrade notice",
+          "top": 89,
+          "type": "button"
+        },
+        {
+          "label": "Get more details",
+          "top": 172,
+          "type": "a"
+        },
+        {
+          "label": "Bigger Text",
+          "top": 238,
+          "type": "button"
+        },
+        {
+          "label": "Smaller Text",
+          "top": 238,
+          "type": "button"
+        },
+        {
+          "label": "Text Spacing",
+          "top": 238,
+          "type": "button"
+        },
+        {
+          "label": "Accessibility Options",
+          "top": 72,
+          "type": "button"
+        }
+      ],
+      "url": "https://www.myscheme.gov.in/",
+      "viewport": 1280,
+      "note": "Compact identity/search/sign-in/current-language row. Categories, states and ministries are body discovery filters, not primary navigation. Language switching not tested."
+    },
+    {
+      "site_id": "passport",
+      "controls": [
+        {
+          "label": "Skip to Main Content |",
+          "top": 10,
+          "type": "a"
+        },
+        {
+          "label": "About Us",
+          "top": 62,
+          "type": "a"
+        },
+        {
+          "label": "Passport Offices",
+          "top": 62,
+          "type": "a"
+        },
+        {
+          "label": "Services",
+          "top": 62,
+          "type": "a"
+        },
+        {
+          "label": "Useful Links",
+          "top": 62,
+          "type": "a"
+        },
+        {
+          "label": "Contact Us",
+          "top": 62,
+          "type": "a"
+        },
+        {
+          "label": "Search",
+          "top": 44,
+          "type": "input"
+        },
+        {
+          "label": "Login",
+          "top": 49,
+          "type": "a"
+        },
+        {
+          "label": "Login",
+          "top": 49,
+          "type": "button"
+        },
+        {
+          "label": "Register",
+          "top": 49,
+          "type": "a"
+        },
+        {
+          "label": "Register",
+          "top": 49,
+          "type": "button"
+        },
+        {
+          "label": "Close",
+          "top": 98,
+          "type": "button"
+        },
+        {
+          "label": "Hindi",
+          "top": 209,
+          "type": "a"
+        },
+        {
+          "label": "English",
+          "top": 209,
+          "type": "a"
+        },
+        {
+          "label": "Hindi",
+          "top": 230,
+          "type": "a"
+        },
+        {
+          "label": "English",
+          "top": 230,
+          "type": "a"
+        }
+      ],
+      "url": "https://www.passportindia.gov.in/psp",
+      "viewport": 1280,
+      "note": "Utility ribbon includes time, skip link, screen-reader/sitemap labels, text sizing, Hindi and call centre. Identity, primary navigation, search and login/register share the next band. Visible controls not functionally tested."
+    },
+    {
+      "site_id": "india",
+      "controls": [
+        {
+          "label": "Skip to main content",
+          "top": 38,
+          "type": "button"
+        },
+        {
+          "label": "Calendar Widget",
+          "top": 38,
+          "type": "button"
+        },
+        {
+          "label": "Accessibility",
+          "top": 38,
+          "type": "button"
+        },
+        {
+          "label": "Language Translator",
+          "top": 42,
+          "type": "button"
+        },
+        {
+          "label": "Menu Bar",
+          "top": 32,
+          "type": "button"
+        },
+        {
+          "label": "Translation Feedback",
+          "top": 191,
+          "type": "button"
+        },
+        {
+          "label": "CPGRAMS",
+          "top": 240,
+          "type": "a"
+        }
+      ],
+      "url": "https://www.india.gov.in/",
+      "viewport": 1280,
+      "note": "Compact utility controls: skip, calendar, accessibility, language translator and menu button. Large search-led identity area. Conventional horizontal primary navigation not observed; menu contents and translation behaviour not tested."
+    }
+  ]
+}

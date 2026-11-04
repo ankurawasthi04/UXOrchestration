@@ -1,0 +1,618 @@
+{
+  "schema_version": "1.0",
+  "primary_palettes": {
+    "Burgundy": [
+      "#6C1340",
+      "#A32966",
+      "#DB70A6",
+      "#EBADCC",
+      "#FAEBF2"
+    ],
+    "Purple": [
+      "#29136C",
+      "#4729A3",
+      "#8B70DB",
+      "#BDADEB",
+      "#EEEBFA"
+    ],
+    "Blue": [
+      "#162F6A",
+      "#214AAB",
+      "#5279D7",
+      "#A3BBF3",
+      "#D2DFFF"
+    ],
+    "Green": [
+      "#0F5757",
+      "#2D8686",
+      "#75BDBD",
+      "#A6D9D9",
+      "#D9F2F2"
+    ],
+    "Chrome Yellow": [
+      "#5D3E00",
+      "#916100",
+      "#DDA73A",
+      "#F4D390",
+      "#FFEECC"
+    ],
+    "Cinnamon Red": [
+      "#771D1D",
+      "#A72626",
+      "#D75151",
+      "#FAAAAA",
+      "#FCDADA"
+    ]
+  },
+  "functional_colours": [
+    {
+      "id": "colour:functional:linen",
+      "type": "ColourToken",
+      "label": "Linen / #EBEAEA",
+      "status": "source_extracted",
+      "source_literal": "#EBEAEA",
+      "hex": "#EBEAEA",
+      "usage": "Background highlights and component outlines",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          27
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    },
+    {
+      "id": "colour:functional:inclusive",
+      "type": "ColourToken",
+      "label": "Inclusive / #FFFFFF",
+      "status": "source_extracted",
+      "source_literal": "#FFFFFF",
+      "hex": "#FFFFFF",
+      "usage": "Primary background; white text, icon or emblem on dark backgrounds; cookie banner",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          27
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    },
+    {
+      "id": "colour:functional:deep-earthy-brown",
+      "type": "ColourToken",
+      "label": "Deep Earthy Brown / #150202",
+      "status": "source_extracted",
+      "source_literal": "#150202",
+      "hex": "#150202",
+      "usage": "Text on light backgrounds",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          27
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    },
+    {
+      "id": "colour:functional:black",
+      "type": "ColourToken",
+      "label": "Black / #000000",
+      "status": "source_extracted",
+      "source_literal": "#000000",
+      "hex": "#000000",
+      "usage": "State Emblem on light background",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          27
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    },
+    {
+      "id": "colour:functional:deep-blue",
+      "type": "ColourToken",
+      "label": "Deep Blue / #1DOA69",
+      "status": "source_ambiguity",
+      "source_literal": "#1DOA69",
+      "hex": null,
+      "usage": "Gov.in root website identity",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          27
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "blocked: source literal contains non-hex O; seek authoritative correction, do not silently replace"
+    },
+    {
+      "id": "colour:functional:liberty-green",
+      "type": "ColourToken",
+      "label": "Liberty Green / #198754",
+      "status": "source_extracted",
+      "source_literal": "#198754",
+      "hex": "#198754",
+      "usage": "Success",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          27
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    },
+    {
+      "id": "colour:functional:mustard-yellow",
+      "type": "ColourToken",
+      "label": "Mustard Yellow / #FFC107",
+      "status": "source_extracted",
+      "source_literal": "#FFC107",
+      "hex": "#FFC107",
+      "usage": "Warning",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          27
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    },
+    {
+      "id": "colour:functional:coral-red",
+      "type": "ColourToken",
+      "label": "Coral Red / #DC3545",
+      "status": "source_extracted",
+      "source_literal": "#DC3545",
+      "hex": "#DC3545",
+      "usage": "Error",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          28
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    },
+    {
+      "id": "colour:functional:blue",
+      "type": "ColourToken",
+      "label": "Blue / #0D6EFD",
+      "status": "source_extracted",
+      "source_literal": "#0D6EFD",
+      "hex": "#0D6EFD",
+      "usage": "Information and hyperlinks",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          28
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    },
+    {
+      "id": "colour:functional:grey-01",
+      "type": "ColourToken",
+      "label": "Grey 01 / #C6C6C6",
+      "status": "source_extracted",
+      "source_literal": "#C6C6C6",
+      "hex": "#C6C6C6",
+      "usage": "Functional grey",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          28
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    },
+    {
+      "id": "colour:functional:grey-02",
+      "type": "ColourToken",
+      "label": "Grey 02 / #8E8E8E",
+      "status": "source_extracted",
+      "source_literal": "#8E8E8E",
+      "hex": "#8E8E8E",
+      "usage": "Functional grey",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          28
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    },
+    {
+      "id": "colour:functional:grey-03",
+      "type": "ColourToken",
+      "label": "Grey 03 / #606060",
+      "status": "source_extracted",
+      "source_literal": "#606060",
+      "hex": "#606060",
+      "usage": "Functional grey",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          28
+        ],
+        "reference": "2.2.1 / Table 1"
+      },
+      "production_status": "usable after context checks"
+    }
+  ],
+  "typography": [
+    {
+      "id": "type:desktop:1",
+      "type": "TypographyToken",
+      "label": "Desktop / Heading 1 / 36px",
+      "status": "visually_verified",
+      "platform": "desktop",
+      "scale_type": "Heading 1",
+      "size_px": 36,
+      "allowed_weights": [
+        "Bold",
+        "Semi Bold",
+        "Medium"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          41
+        ],
+        "reference": "4.3.1"
+      }
+    },
+    {
+      "id": "type:desktop:2",
+      "type": "TypographyToken",
+      "label": "Desktop / Heading 2 / 24px",
+      "status": "visually_verified",
+      "platform": "desktop",
+      "scale_type": "Heading 2",
+      "size_px": 24,
+      "allowed_weights": [
+        "Bold",
+        "Semi Bold",
+        "Medium"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          41
+        ],
+        "reference": "4.3.1"
+      }
+    },
+    {
+      "id": "type:desktop:3",
+      "type": "TypographyToken",
+      "label": "Desktop / Heading 3 / Subtitle / 20px",
+      "status": "visually_verified",
+      "platform": "desktop",
+      "scale_type": "Heading 3 / Subtitle",
+      "size_px": 20,
+      "allowed_weights": [
+        "Bold",
+        "Semi Bold",
+        "Medium"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          41
+        ],
+        "reference": "4.3.1"
+      }
+    },
+    {
+      "id": "type:desktop:4",
+      "type": "TypographyToken",
+      "label": "Desktop / Paragraph 1 / 16px",
+      "status": "visually_verified",
+      "platform": "desktop",
+      "scale_type": "Paragraph 1",
+      "size_px": 16,
+      "allowed_weights": [
+        "Bold",
+        "Regular"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          41
+        ],
+        "reference": "4.3.1"
+      }
+    },
+    {
+      "id": "type:desktop:5",
+      "type": "TypographyToken",
+      "label": "Desktop / Paragraph 2 / 14px",
+      "status": "visually_verified",
+      "platform": "desktop",
+      "scale_type": "Paragraph 2",
+      "size_px": 14,
+      "allowed_weights": [
+        "Bold",
+        "Semi Bold",
+        "Regular"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          41
+        ],
+        "reference": "4.3.1"
+      }
+    },
+    {
+      "id": "type:desktop:6",
+      "type": "TypographyToken",
+      "label": "Desktop / Small Text 1 / 12px",
+      "status": "visually_verified",
+      "platform": "desktop",
+      "scale_type": "Small Text 1",
+      "size_px": 12,
+      "allowed_weights": [
+        "Semi Bold",
+        "Regular"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          41
+        ],
+        "reference": "4.3.1"
+      }
+    },
+    {
+      "id": "type:mobile:1",
+      "type": "TypographyToken",
+      "label": "Mobile / Heading 1 / 24px",
+      "status": "visually_verified",
+      "platform": "mobile",
+      "scale_type": "Heading 1",
+      "size_px": 24,
+      "allowed_weights": [
+        "Bold",
+        "Semi Bold",
+        "Medium"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          42
+        ],
+        "reference": "4.3.2"
+      }
+    },
+    {
+      "id": "type:mobile:2",
+      "type": "TypographyToken",
+      "label": "Mobile / Heading 2 / 20px",
+      "status": "visually_verified",
+      "platform": "mobile",
+      "scale_type": "Heading 2",
+      "size_px": 20,
+      "allowed_weights": [
+        "Bold",
+        "Semi Bold",
+        "Medium"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          42
+        ],
+        "reference": "4.3.2"
+      }
+    },
+    {
+      "id": "type:mobile:3",
+      "type": "TypographyToken",
+      "label": "Mobile / Heading 3 / Subtitle / 16px",
+      "status": "visually_verified",
+      "platform": "mobile",
+      "scale_type": "Heading 3 / Subtitle",
+      "size_px": 16,
+      "allowed_weights": [
+        "Bold",
+        "Semi Bold",
+        "Medium"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          42
+        ],
+        "reference": "4.3.2"
+      }
+    },
+    {
+      "id": "type:mobile:4",
+      "type": "TypographyToken",
+      "label": "Mobile / Paragraph 1 / 14px",
+      "status": "visually_verified",
+      "platform": "mobile",
+      "scale_type": "Paragraph 1",
+      "size_px": 14,
+      "allowed_weights": [
+        "Bold",
+        "Regular"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          42
+        ],
+        "reference": "4.3.2"
+      }
+    },
+    {
+      "id": "type:mobile:5",
+      "type": "TypographyToken",
+      "label": "Mobile / Paragraph 2 / 12px",
+      "status": "visually_verified",
+      "platform": "mobile",
+      "scale_type": "Paragraph 2",
+      "size_px": 12,
+      "allowed_weights": [
+        "Bold",
+        "Semi Bold",
+        "Regular"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          42
+        ],
+        "reference": "4.3.2"
+      }
+    },
+    {
+      "id": "type:mobile:6",
+      "type": "TypographyToken",
+      "label": "Mobile / Small Text 1 / 10px",
+      "status": "visually_verified",
+      "platform": "mobile",
+      "scale_type": "Small Text 1",
+      "size_px": 10,
+      "allowed_weights": [
+        "Semi Bold",
+        "Regular"
+      ],
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          42
+        ],
+        "reference": "4.3.2"
+      }
+    }
+  ],
+  "icons": [
+    {
+      "id": "icon:size:24",
+      "type": "IconSpecification",
+      "label": "Icon frame 24 × 24px",
+      "status": "visually_verified",
+      "frame_size_px": 24,
+      "padding_each_side_px": 2,
+      "live_area_px": 20,
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          33
+        ],
+        "reference": "3.4 / Figures 8–9"
+      },
+      "formats": [
+        "PNG",
+        "WEBP",
+        "SVG"
+      ]
+    },
+    {
+      "id": "icon:size:32",
+      "type": "IconSpecification",
+      "label": "Icon frame 32 × 32px",
+      "status": "visually_verified",
+      "frame_size_px": 32,
+      "padding_each_side_px": 2,
+      "live_area_px": 28,
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          33
+        ],
+        "reference": "3.4 / Figures 8–9"
+      },
+      "formats": [
+        "PNG",
+        "WEBP",
+        "SVG"
+      ]
+    },
+    {
+      "id": "icon:size:48",
+      "type": "IconSpecification",
+      "label": "Icon frame 48 × 48px",
+      "status": "visually_verified",
+      "frame_size_px": 48,
+      "padding_each_side_px": 2,
+      "live_area_px": 44,
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          33
+        ],
+        "reference": "3.4 / Figures 8–9"
+      },
+      "formats": [
+        "PNG",
+        "WEBP",
+        "SVG"
+      ]
+    },
+    {
+      "id": "icon:size:64",
+      "type": "IconSpecification",
+      "label": "Icon frame 64 × 64px",
+      "status": "visually_verified",
+      "frame_size_px": 64,
+      "padding_each_side_px": 2,
+      "live_area_px": 60,
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          33
+        ],
+        "reference": "3.4 / Figures 8–9"
+      },
+      "formats": [
+        "PNG",
+        "WEBP",
+        "SVG"
+      ]
+    },
+    {
+      "id": "icon:style:line",
+      "type": "IconSpecification",
+      "label": "Line icon style",
+      "status": "source_extracted",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          32
+        ],
+        "reference": "3.3"
+      },
+      "selection_rule": "Use exactly one icon style across a digital platform."
+    },
+    {
+      "id": "icon:style:filled",
+      "type": "IconSpecification",
+      "label": "Filled icon style",
+      "status": "source_extracted",
+      "evidence": {
+        "standard": "dbim",
+        "pdf_pages": [
+          32
+        ],
+        "reference": "3.3"
+      },
+      "selection_rule": "Use exactly one icon style across a digital platform."
+    }
+  ],
+  "source_policy": "Only tokens transcribed from supplied DBIM. Invalid Deep Blue literal is blocked; no external assets or inferred breakpoint values."
+}

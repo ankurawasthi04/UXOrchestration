@@ -1,0 +1,52 @@
+{
+  "organisation": "Ministry of Public Services",
+  "government_label": "Government of India",
+  "identity_asset": "Replace with the approved ministry lockup and applicable emblem supplied for this project.",
+  "languages": [
+    { "code": "en", "label": "English", "available": true },
+    { "code": "hi", "label": "Hindi", "available": false }
+  ],
+  "navigation": [
+    { "label": "Home", "href": "index.html" },
+    { "label": "Ministry", "href": "#about" },
+    { "label": "Services", "href": "#offerings" },
+    { "label": "Documents", "href": "#documents" },
+    { "label": "Updates", "href": "#updates" },
+    { "label": "Contact", "href": "#footer" }
+  ],
+  "slides": [
+    { "eyebrow": "PUBLIC INFORMATION", "title": "Find the information and services you need", "text": "Replace this sample introduction with content grounded in the uploaded SRS and approved source material.", "action": "Explore services", "href": "#offerings", "art": "civic" },
+    { "eyebrow": "MINISTRY UPDATES", "title": "Important updates, in one place", "text": "Show a campaign banner only when the project supplies approved artwork, wording, destination and dates.", "action": "View updates", "href": "#updates", "art": "document" },
+    { "eyebrow": "CITIZEN SUPPORT", "title": "Guidance for your next step", "text": "Use a service-specific call to action when the SRS defines a public task and a working destination.", "action": "Get guidance", "href": "#important-links", "art": "people" }
+  ],
+  "announcement": "Sample notice: replace with an active, approved announcement and its real expiry date.",
+  "about": "Replace with an approved ministry description. The generator must not infer a mandate from the ministry name.",
+  "leadership": [],
+  "event": null,
+  "offerings": [
+    { "id": "services", "label": "Services", "items": [{ "title": "Browse services", "text": "A service summary supplied by the SRS.", "href": "#important-links" }, { "title": "Track a request", "text": "Include only if the SRS defines a tracking task.", "href": "#important-links" }] },
+    { "id": "schemes", "label": "Schemes", "items": [{ "title": "Explore schemes", "text": "Use approved eligibility and destination information.", "href": "#important-links" }] },
+    { "id": "opportunities", "label": "Opportunities", "items": [{ "title": "Open opportunities", "text": "Use actual notices, dates and document metadata.", "href": "#updates" }] }
+  ],
+  "updates": [
+    { "type": "Notice", "title": "Sample notice title", "date": null, "href": "#documents", "file": "File details not supplied" },
+    { "type": "Publication", "title": "Sample publication title", "date": null, "href": "#documents", "file": "File details not supplied" },
+    { "type": "Announcement", "title": "Sample announcement title", "date": null, "href": "#documents", "file": "File details not supplied" }
+  ],
+  "recent_documents": [],
+  "personas": [
+    { "title": "Citizens", "text": "Audience defined by the SRS", "icon": "person", "href": "#offerings" },
+    { "title": "Businesses", "text": "Audience defined by the SRS", "icon": "building", "href": "#updates" },
+    { "title": "Researchers", "text": "Audience defined by the SRS", "icon": "document", "href": "#documents" },
+    { "title": "Public officials", "text": "Audience defined by the SRS", "icon": "shield", "href": "#about" }
+  ],
+  "important_links": [
+    { "label": "Help and guidance", "href": "#personas" },
+    { "label": "Contact the ministry", "href": "#footer" },
+    { "label": "Related government services", "href": "#offerings" }
+  ],
+  "social_links": [],
+  "identity_footer": "Government of India · Ministry of Public Services",
+  "page_content_updated": null,
+  "cookie_consent_required": true
+}

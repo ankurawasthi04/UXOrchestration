@@ -1,0 +1,4384 @@
+{
+  "schema_version": 1,
+  "version": "2026-10-19.1",
+  "reviewed_at": "2026-10-19",
+  "purpose": "Source-attributed central-government website patterns for UI generation.",
+  "authority": "Advisory reference repository; no normative website-derived rules.",
+  "precedence": [
+    "Explicit project requirements and approved organisation content",
+    "Applicable DBIM/GIGW source rules",
+    "DBIM source design tokens",
+    "Curated template composition recommendations",
+    "Observed website choices"
+  ],
+  "excluded_sources": [
+    "Official UX4G descriptions, documentation and widgets"
+  ],
+  "sites": [
+    {
+      "id": "india",
+      "name": "National Portal of India",
+      "url": "https://www.india.gov.in/",
+      "website_type": "citizen-information",
+      "reviewed_at": "2026-10-07",
+      "status": "reviewed",
+      "observation": "Topic navigation, service and scheme discovery, search, government directories and an ownership/update footer.",
+      "evidence_method": "public-page text review + browser-rendered inspection/screenshot",
+      "screenshot": "india-home.png",
+      "limitations": [],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "meity",
+      "name": "Ministry of Electronics and Information Technology",
+      "url": "https://www.meity.gov.in/",
+      "website_type": "ministry",
+      "reviewed_at": "2026-10-07",
+      "status": "reviewed",
+      "observation": "Emblem and ministry identity, search, grouped ministry navigation, controlled banners, announcements, persona section and useful links.",
+      "evidence_method": "public-page text review + browser-rendered inspection/screenshot",
+      "screenshot": "meity-home.png",
+      "limitations": [
+        "Rendered browser session redirected to a Hindi domain variant; tender route did not render reliably. Persona section heading observed; its loaded items were not verified."
+      ],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "education",
+      "name": "Ministry of Education",
+      "url": "https://www.education.gov.in/",
+      "website_type": "department-gateway",
+      "reviewed_at": "2026-10-07",
+      "status": "reviewed",
+      "observation": "Government identity and search lead to two department destinations, alongside campaign and social-media areas.",
+      "evidence_method": "public-page text review + browser-rendered inspection/screenshot",
+      "screenshot": "education-home.png",
+      "limitations": [
+        "Browser-rendered homepage reviewed; external department websites were not audited. Media showed an unavailable state."
+      ],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "nic",
+      "name": "National Informatics Centre",
+      "url": "https://www.nic.gov.in/",
+      "website_type": "institution",
+      "reviewed_at": "2026-10-07",
+      "status": "reviewed",
+      "observation": "Institution identity, grouped navigation, mandate, updates, core services, products, contact and policy links.",
+      "evidence_method": "public-page text review + browser-rendered inspection/screenshot",
+      "screenshot": "nic-home.png",
+      "limitations": [
+        "Browser session redirected to a language-domain variant; canonical English pages also reviewed through web extraction."
+      ],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "myscheme",
+      "name": "myScheme",
+      "url": "https://www.myscheme.gov.in/",
+      "website_type": "scheme-discovery",
+      "reviewed_at": "2026-10-07",
+      "status": "reviewed",
+      "observation": "A prominent discovery action, category/state/ministry entry points, a three-stage explanation, FAQs and support links.",
+      "evidence_method": "public-page text review + browser-rendered inspection/screenshot",
+      "screenshot": "myscheme-home.png",
+      "limitations": [
+        "Dynamic category items were still loading in the captured sample. No eligibility answers or personal data were submitted."
+      ],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "passport",
+      "name": "Passport Seva",
+      "url": "https://www.passportindia.gov.in/psp",
+      "website_type": "transactional-service",
+      "reviewed_at": "2026-10-07",
+      "status": "reviewed",
+      "observation": "Ministry identity, login/register entry points, apply/appointment/track shortcuts, service categories, notices and help.",
+      "evidence_method": "public-page text review + browser-rendered inspection/screenshot",
+      "screenshot": "passport-home.png",
+      "limitations": [
+        "Public landing page only; authenticated application, payment and tracking screens were not inspected."
+      ],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "isro",
+      "name": "Indian Space Research Organisation",
+      "url": "https://www.isro.gov.in/",
+      "website_type": "research-institution",
+      "reviewed_at": "2026-10-07",
+      "status": "reviewed",
+      "observation": "Institution identity, pausable news, career/student/tender entry points, mission updates, linked portals and policy/support footer.",
+      "evidence_method": "public-page text review + browser-rendered inspection/screenshot",
+      "screenshot": "isro-home.png",
+      "limitations": [
+        "Homepage language dialog was dismissed for mobile inspection; no linked applications were entered."
+      ],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "pib",
+      "name": "Press Information Bureau",
+      "url": "https://www.pib.gov.in/",
+      "website_type": "news-publication",
+      "reviewed_at": "2026-10-07",
+      "status": "reviewed",
+      "observation": "Ministry identity, region/language controls, media navigation and links to release collections.",
+      "evidence_method": "public-page text review + browser-rendered inspection/screenshot",
+      "screenshot": "pib-releases.png",
+      "limitations": [
+        "Saved screenshot is the English release-list page, not the homepage. No media assets were downloaded."
+      ],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "mha",
+      "name": "Ministry of Home Affairs",
+      "url": "https://xn--i1b5bzbybhfo5c8b4bxh.xn--11b7cb3a6a.xn--h2brj9c/",
+      "website_type": "ministry",
+      "reviewed_at": "2026-10-19",
+      "status": "reviewed",
+      "observation": "A ministry homepage combining government identity, utility controls, search, mobile menu, campaign carousel, ministry information, public offerings, dated notices and document discovery.",
+      "evidence_method": "public-page text review",
+      "screenshot": null,
+      "limitations": [
+        "Browser review was at a narrow viewport. Authenticated areas, linked services and every control state were not audited."
+      ],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "ayush",
+      "name": "Ministry of Ayush",
+      "url": "https://ayush.gov.in/",
+      "website_type": "ministry",
+      "reviewed_at": "2026-10-19",
+      "status": "reviewed",
+      "observation": "A bilingual ministry homepage with search, accessibility/language controls, announcements, ministry profile, category tabs, document collections and audience-oriented entry points.",
+      "evidence_method": "public-page text review",
+      "screenshot": null,
+      "limitations": [
+        "Homepage only. Language selection and external destinations were not tested; observed translation is not proof of editorial translation quality."
+      ],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "culture",
+      "name": "Ministry of Culture",
+      "url": "https://culture.gov.in/",
+      "website_type": "ministry",
+      "reviewed_at": "2026-10-19",
+      "status": "reviewed",
+      "observation": "A ministry homepage combining a language-choice screen, grouped navigation, featured events, ministry profile, public offerings, publications, audience routes and cultural-media sections.",
+      "evidence_method": "public-page text review",
+      "screenshot": null,
+      "limitations": [
+        "Homepage only. Language selection was not submitted; embedded social feeds and external destinations were not audited."
+      ],
+      "compliance_status": "not-audited"
+    },
+    {
+      "id": "indiapost",
+      "name": "India Post",
+      "url": "https://www.indiapost.gov.in/media/brochures",
+      "website_type": "document-library",
+      "reviewed_at": "2026-10-07",
+      "status": "reviewed",
+      "observation": "Department identity and breadcrumb precede brochure category/search controls and a document metadata table.",
+      "evidence_method": "public-page text review + browser-rendered inspection/screenshot",
+      "screenshot": "indiapost-brochures.png",
+      "limitations": [
+        "Document library reviewed; download interaction and other India Post pages not audited."
+      ],
+      "compliance_status": "not-audited"
+    }
+  ],
+  "pages": [
+    {
+      "id": "india-home",
+      "site_id": "india",
+      "url": "https://www.india.gov.in/",
+      "archetype": "portal-home",
+      "reviewed_at": "2026-10-07",
+      "observation": "Search and topic groups connect services, schemes and directories.",
+      "evidence_method": "web-text + browser-screenshot",
+      "screenshot": "india-home.png"
+    },
+    {
+      "id": "india-directory",
+      "site_id": "india",
+      "url": "https://www.india.gov.in/directory/whos-who",
+      "archetype": "directory",
+      "reviewed_at": "2026-10-07",
+      "observation": "Dedicated government directory page. Structure was text-reviewed; filter behaviour was not tested.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "meity-home",
+      "site_id": "meity",
+      "url": "https://www.xn--m1bdba5a7gresc7dsa.xn--11b7cb3a6a.xn--h2brj9c/",
+      "archetype": "ministry-home",
+      "reviewed_at": "2026-10-19",
+      "observation": "Government and ministry identity, Digital India co-branding, language and accessibility controls, search, expandable menu, controlled banner carousel, announcements, event/persona/important-link sections and ownership footer. Current browser view rendered Hindi with a Bhashini translation notice.",
+      "evidence_method": "browser-rendered + screenshot",
+      "screenshot": "meity-home.png"
+    },
+    {
+      "id": "education-home",
+      "site_id": "education",
+      "url": "https://www.education.gov.in/",
+      "archetype": "department-gateway",
+      "reviewed_at": "2026-10-07",
+      "observation": "School education and higher education have separate external destination cards.",
+      "evidence_method": "browser-rendered + screenshot",
+      "screenshot": "education-home.png"
+    },
+    {
+      "id": "nic-home",
+      "site_id": "nic",
+      "url": "https://www.nic.gov.in/",
+      "archetype": "institution-home",
+      "reviewed_at": "2026-10-07",
+      "observation": "Mandate, emerging technology, services and products are distinct content groups.",
+      "evidence_method": "web-text + browser-screenshot",
+      "screenshot": "nic-home.png"
+    },
+    {
+      "id": "nic-service",
+      "site_id": "nic",
+      "url": "https://www.nic.gov.in/service/national-cloud/",
+      "archetype": "service-detail",
+      "reviewed_at": "2026-10-07",
+      "observation": "Long-form service explanation separates multiple offerings and links to the destination service.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "nic-contact",
+      "site_id": "nic",
+      "url": "https://www.nic.gov.in/contact-us/",
+      "archetype": "contact",
+      "reviewed_at": "2026-10-07",
+      "observation": "Organisation address and telephone are separate from the service-desk support channel and employee directory.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "nic-policies",
+      "site_id": "nic",
+      "url": "https://www.nic.gov.in/website-policies/",
+      "archetype": "policy",
+      "reviewed_at": "2026-10-07",
+      "observation": "Policy headings separate hyperlinking, copyright and privacy topics. Policy wording is organisation-specific.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "myscheme-home",
+      "site_id": "myscheme",
+      "url": "https://www.myscheme.gov.in/",
+      "archetype": "scheme-home",
+      "reviewed_at": "2026-10-07",
+      "observation": "Discovery action, browse groupings, process explanation and FAQs.",
+      "evidence_method": "web-text + browser-screenshot",
+      "screenshot": "myscheme-home.png"
+    },
+    {
+      "id": "myscheme-find",
+      "site_id": "myscheme",
+      "url": "https://www.myscheme.gov.in/find-scheme",
+      "archetype": "guided-discovery",
+      "reviewed_at": "2026-10-07",
+      "observation": "Initial demographics step has required choices, an age selector, Next and reset. Later steps not inspected.",
+      "evidence_method": "browser-rendered + screenshot",
+      "screenshot": "myscheme-find.png"
+    },
+    {
+      "id": "myscheme-about",
+      "site_id": "myscheme",
+      "url": "https://www.myscheme.gov.in/about",
+      "archetype": "about",
+      "reviewed_at": "2026-10-07",
+      "observation": "Platform introduction explains discovery and directs people towards relevant application destinations.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "passport-home",
+      "site_id": "passport",
+      "url": "https://www.passportindia.gov.in/psp",
+      "archetype": "service-home",
+      "reviewed_at": "2026-10-07",
+      "observation": "Apply, appointment availability and application tracking are task shortcuts, separate from service information.",
+      "evidence_method": "browser-rendered + screenshot",
+      "screenshot": "passport-home.png"
+    },
+    {
+      "id": "isro-home",
+      "site_id": "isro",
+      "url": "https://www.isro.gov.in/",
+      "archetype": "research-home",
+      "reviewed_at": "2026-10-07",
+      "observation": "News, audience/task gateways and mission updates coexist with links to specialist portals.",
+      "evidence_method": "web-text + browser-screenshot",
+      "screenshot": "isro-home.png"
+    },
+    {
+      "id": "isro-careers",
+      "site_id": "isro",
+      "url": "https://www.isro.gov.in/Careers.html",
+      "archetype": "recruitment",
+      "reviewed_at": "2026-10-07",
+      "observation": "Career resources and FAQs are separated from advertisement-linked recruitment notices.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "isro-mission",
+      "site_id": "isro",
+      "url": "https://www.isro.gov.in/Mission_GSLVF17.html",
+      "archetype": "project-detail",
+      "reviewed_at": "2026-10-07",
+      "observation": "Breadcrumb, mission heading/date, descriptive sections, typed facts and brochure/media links.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "pib-home",
+      "site_id": "pib",
+      "url": "https://www.pib.gov.in/",
+      "archetype": "news-home",
+      "reviewed_at": "2026-10-07",
+      "observation": "Region/language selection, media navigation and links to collections.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "pib-releases",
+      "site_id": "pib",
+      "url": "https://www.pib.gov.in/allRel.aspx?reg=3&lang=1",
+      "archetype": "news-list",
+      "reviewed_at": "2026-10-07",
+      "observation": "Ministry and date selectors precede a result count and ministry-grouped release links.",
+      "evidence_method": "web-text + browser-screenshot",
+      "screenshot": "pib-releases.png"
+    },
+    {
+      "id": "mha-home",
+      "site_id": "mha",
+      "url": "https://xn--i1b5bzbybhfo5c8b4bxh.xn--11b7cb3a6a.xn--h2brj9c/",
+      "archetype": "ministry-home",
+      "reviewed_at": "2026-10-19",
+      "observation": "Ministry identity, search, utility/accessibility controls, menu, featured carousel, ministry overview and leadership, tabbed offerings, notices, recent documents, audience links, important links, social/video, partner destinations, cookie choices and ownership footer. Narrow viewport; control behaviour beyond visible state not audited.",
+      "evidence_method": "browser-rendered accessibility tree + visual inspection",
+      "screenshot": null
+    },
+    {
+      "id": "ayush-home",
+      "site_id": "ayush",
+      "url": "https://ayush.gov.in/",
+      "archetype": "ministry-home",
+      "reviewed_at": "2026-10-19",
+      "observation": "Ministry identity, language and accessibility controls, search with voice affordance, menu, featured carousel, pausable announcement strip, ministry overview and leadership, tabbed offerings, updates and recent documents, persona carousel, important links, social/video, related links and footer. Language choice initially displayed; translation completeness and service behaviour not audited.",
+      "evidence_method": "browser-rendered accessibility tree + visual inspection",
+      "screenshot": null
+    },
+    {
+      "id": "culture-home",
+      "site_id": "culture",
+      "url": "https://culture.gov.in/",
+      "archetype": "ministry-home",
+      "reviewed_at": "2026-10-19",
+      "observation": "Government/ministry identity, search, accessibility/menu controls, language-choice dialog, grouped ministry navigation, pausable featured carousel, announcements, event/quote feature, ministry overview and leadership, offerings, updates and recent documents, audience links, important links, social/video, photo gallery, related links and footer. Language selection was not submitted.",
+      "evidence_method": "browser-rendered accessibility tree + visual inspection",
+      "screenshot": null
+    },
+    {
+      "id": "myscheme-detail",
+      "site_id": "myscheme",
+      "url": "https://www.myscheme.gov.in/schemes/csss-cus",
+      "archetype": "scheme-detail",
+      "reviewed_at": "2026-10-07",
+      "observation": "Scheme identity/tags, benefits, eligibility, exclusions, application process, document requirements, FAQs and source references are distinct sections.",
+      "evidence_method": "browser-rendered + screenshot",
+      "screenshot": "myscheme-detail.png"
+    },
+    {
+      "id": "myscheme-faq",
+      "site_id": "myscheme",
+      "url": "https://www.myscheme.gov.in/faqs",
+      "archetype": "faq",
+      "reviewed_at": "2026-10-07",
+      "observation": "Dedicated questions explain discovery, application handoff and support; answers are platform-specific.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "isro-tenders",
+      "site_id": "isro",
+      "url": "https://www.isro.gov.in/Tenders.html",
+      "archetype": "tender-list",
+      "reviewed_at": "2026-10-07",
+      "observation": "Search precedes centre/advertiser/reference/date and tender-or-corrigendum columns with file metadata.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "nic-sitemap",
+      "site_id": "nic",
+      "url": "https://www.nic.gov.in/site-map/",
+      "archetype": "sitemap",
+      "reviewed_at": "2026-10-07",
+      "observation": "Nested primary-menu links and a separate footer-menu list preserve site hierarchy.",
+      "evidence_method": "web-text",
+      "screenshot": null
+    },
+    {
+      "id": "indiapost-brochures",
+      "site_id": "indiapost",
+      "url": "https://www.indiapost.gov.in/media/brochures",
+      "archetype": "document-library",
+      "reviewed_at": "2026-10-07",
+      "observation": "Category and query controls precede title, category, size, format, action and language metadata.",
+      "evidence_method": "web-text + browser-screenshot",
+      "screenshot": "indiapost-brochures.png"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "identity",
+      "title": "Government identity lockup",
+      "evidence_page_ids": [
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home",
+        "education-home",
+        "passport-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Organisation/ministry identity is visible near the top of the page.",
+      "recommendation": "Compose the approved emblem/logo with organisation and ministry text.",
+      "contract": [
+        "organisation_name",
+        "ministry_name",
+        "approved_logo_asset",
+        "applicable_emblem_asset",
+        "home_route"
+      ],
+      "mobile_recommendation": "Keep identity legible when search and navigation wrap.",
+      "acceptance_checks": [
+        "Correct organisation; original asset aspect ratio; meaningful identity link."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": [
+        {
+          "section": "DBIM 5.4",
+          "relationship": "applicability-review",
+          "rule_id_mapping": "not verified"
+        },
+        {
+          "section": "GIGW 5.1.1",
+          "relationship": "applicability-review",
+          "rule_id_mapping": "not verified"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Site search",
+      "evidence_page_ids": [
+        "india-home",
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home",
+        "nic-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Search appears as an early information-discovery entry point.",
+      "recommendation": "Provide a labelled search with real scope and result handling.",
+      "contract": [
+        "query",
+        "searchable_records",
+        "result_route"
+      ],
+      "mobile_recommendation": "Expose search without covering the identity row.",
+      "acceptance_checks": [
+        "Keyboard submit; empty query; no results; results count; error state."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "navigation",
+      "title": "Grouped navigation",
+      "evidence_page_ids": [
+        "nic-home",
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Information is divided into organisation, offerings, media and document groups.",
+      "recommendation": "Use SRS-specific groups; keep deep legal links in the footer.",
+      "contract": [
+        "items[label,route,children]",
+        "current_route"
+      ],
+      "mobile_recommendation": "Use a labelled disclosure menu with focus management.",
+      "acceptance_checks": [
+        "No dead links; expanded state; current page announced; keyboard access."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "task-links",
+      "title": "Primary task shortcuts",
+      "evidence_page_ids": [
+        "passport-home",
+        "india-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Citizen tasks have prominent entry points separate from organisational content.",
+      "recommendation": "Put the most relevant SRS tasks before lower-priority institutional content.",
+      "contract": [
+        "tasks[label,description,route,icon_role]"
+      ],
+      "mobile_recommendation": "Stack or wrap cards; keep labels visible without sideways page scrolling.",
+      "acceptance_checks": [
+        "Distinct destinations; unavailable integrations explained; descriptive link names."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "department-cards",
+      "title": "Department gateway",
+      "evidence_page_ids": [
+        "education-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Two departments are presented as separate destinations.",
+      "recommendation": "Use department cards only when the SRS names actual departments.",
+      "contract": [
+        "departments[name,purpose,destination,approved_image]"
+      ],
+      "mobile_recommendation": "Place department destinations in a single column.",
+      "acceptance_checks": [
+        "External destinations indicated; department identity supplied; no fabricated departments."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "hero",
+      "title": "Campaign or service hero",
+      "evidence_page_ids": [
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home",
+        "passport-home",
+        "myscheme-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Introductory banners or service messaging lead the homepage.",
+      "recommendation": "Prefer one concise task-oriented hero; add campaigns only with approved content.",
+      "contract": [
+        "heading",
+        "summary",
+        "primary_action",
+        "approved_hero_asset"
+      ],
+      "mobile_recommendation": "Keep the action above unnecessary decorative imagery.",
+      "acceptance_checks": [
+        "Readable live text; image alt decision; primary action exists."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "announcements",
+      "title": "Announcements and notices",
+      "evidence_page_ids": [
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home",
+        "passport-home",
+        "isro-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Time-sensitive information is separated from general page copy.",
+      "recommendation": "Use dated notice lists; urgent notices must not rely solely on motion.",
+      "contract": [
+        "notices[title,date,route,priority,expiry]"
+      ],
+      "mobile_recommendation": "Allow wrapping and show an accessible full-list destination.",
+      "acceptance_checks": [
+        "Actual dates; expiry handling; accessible pause if moving; no invented notices."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "personas",
+      "title": "Audience entry points",
+      "evidence_page_ids": [
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home",
+        "isro-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "A persona section title and student/career destinations provide audience-oriented entry points.",
+      "recommendation": "Use supplied personas to link to genuinely different SRS audiences; verify taxonomy first.",
+      "contract": [
+        "audiences[label,needs,destination,persona_asset]"
+      ],
+      "mobile_recommendation": "Stack illustrated cards and keep their destinations distinct.",
+      "acceptance_checks": [
+        "Audience relevance; asset approval; no identical generic destination for every persona."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "catalog",
+      "title": "Service catalogue",
+      "evidence_page_ids": [
+        "nic-home",
+        "passport-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Service groups are distinct from news and notices.",
+      "recommendation": "Compose a searchable catalogue with service-specific descriptions.",
+      "contract": [
+        "services[id,title,category,summary,detail_route,icon_role]"
+      ],
+      "mobile_recommendation": "Move optional filters into a labelled disclosure; preserve selected filters.",
+      "acceptance_checks": [
+        "Loading/empty/error; category results; service detail links."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "service-detail",
+      "title": "Service explanation",
+      "evidence_page_ids": [
+        "nic-service"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Service descriptions lead to more detailed offerings and an external service destination.",
+      "recommendation": "Separate overview, requirements, process and verified start destination.",
+      "contract": [
+        "title",
+        "overview",
+        "requirements",
+        "process_steps",
+        "start_destination"
+      ],
+      "mobile_recommendation": "Use in-page anchors for long explanations.",
+      "acceptance_checks": [
+        "Only SRS-backed requirements; external destination identified; unavailable state."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "guided-discovery",
+      "title": "Guided questions",
+      "evidence_page_ids": [
+        "myscheme-find"
+      ],
+      "classification": "observed-pattern",
+      "observation": "An initial required demographic step offers Next and reset.",
+      "recommendation": "Ask only SRS-necessary questions and retain answers when moving between steps.",
+      "contract": [
+        "steps[fields]",
+        "validation_rules",
+        "answer_state",
+        "results_destination"
+      ],
+      "mobile_recommendation": "Use a single column with clear progress and reachable actions.",
+      "acceptance_checks": [
+        "Required-field errors; Back retention; reset confirmation; no eligibility inference from invented rules."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "process",
+      "title": "Process explanation",
+      "evidence_page_ids": [
+        "myscheme-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "A short three-stage explanation introduces discovery and application.",
+      "recommendation": "Explain the actual SRS journey before asking for substantial user effort.",
+      "contract": [
+        "steps[title,summary,icon_role]"
+      ],
+      "mobile_recommendation": "Use vertical ordered steps.",
+      "acceptance_checks": [
+        "Order matches real journey; descriptions concise; icons not the only labels."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "faq",
+      "title": "Questions and answers",
+      "evidence_page_ids": [
+        "myscheme-home",
+        "isro-careers"
+      ],
+      "classification": "observed-pattern",
+      "observation": "FAQs are offered alongside discovery and career information.",
+      "recommendation": "Use reviewed domain-specific answers and accessible disclosures.",
+      "contract": [
+        "questions[id,question,approved_answer]"
+      ],
+      "mobile_recommendation": "Expand answers in place without overlaying other content.",
+      "acceptance_checks": [
+        "Keyboard toggle; expanded state; unavailable answers not fabricated."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "news-filters",
+      "title": "Filtered release list",
+      "evidence_page_ids": [
+        "pib-releases"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Ministry/date selection, count and grouped release links organise news.",
+      "recommendation": "Use explicit filter state and labelled chronological results.",
+      "contract": [
+        "filters",
+        "articles[id,title,owner,date,detail_route]",
+        "total"
+      ],
+      "mobile_recommendation": "Stack filters and articles; avoid wide tables for ordinary news.",
+      "acceptance_checks": [
+        "Clear filters; no matches; date boundaries; result count; pagination when needed."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "article",
+      "title": "Long-form project/article detail",
+      "evidence_page_ids": [
+        "isro-mission"
+      ],
+      "classification": "observed-pattern",
+      "observation": "A dated detail page combines description, facts and supporting links.",
+      "recommendation": "Keep reading content distinct from listings and use supplied facts only.",
+      "contract": [
+        "title",
+        "publication_date",
+        "sections",
+        "facts",
+        "attachments"
+      ],
+      "mobile_recommendation": "Constrain reading width and wrap fact labels.",
+      "acceptance_checks": [
+        "Semantic headings; valid dates; meaningful attachments; no copied live official claims."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "attachments",
+      "title": "Download metadata",
+      "evidence_page_ids": [
+        "isro-mission",
+        "isro-careers"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Brochure and advertisement links support detail and recruitment pages.",
+      "recommendation": "Identify format, size, language and accessible alternative when supplied.",
+      "contract": [
+        "attachments[title,url,format,size_bytes,language,alternative]"
+      ],
+      "mobile_recommendation": "Wrap metadata; maintain tappable text labels.",
+      "acceptance_checks": [
+        "File exists; metadata accurate; download announcement; safe destination."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "recruitment",
+      "title": "Recruitment notices",
+      "evidence_page_ids": [
+        "isro-careers"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Career resources and advertisement-linked notices are separate areas.",
+      "recommendation": "Distinguish opportunities, updates and archives using actual advertisement data.",
+      "contract": [
+        "notices[reference,title,date,closing_date,status,attachments,apply_url]"
+      ],
+      "mobile_recommendation": "Use stacked records while preserving reference and closing-date visibility.",
+      "acceptance_checks": [
+        "No fabricated vacancies; expired/open states; corrigendum relationships; application URL verified."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "directory",
+      "title": "Directory and contact navigation",
+      "evidence_page_ids": [
+        "india-directory",
+        "nic-contact"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Directory pages and employee-directory links provide dedicated lookup destinations.",
+      "recommendation": "Use public, approved records with organisation/role filters.",
+      "contract": [
+        "records[name,role,organisation,public_contact]",
+        "filters"
+      ],
+      "mobile_recommendation": "Prefer readable record cards over compressed multi-column tables.",
+      "acceptance_checks": [
+        "No private contact data; no results; record freshness; named destinations."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "contact",
+      "title": "Organisation and service support",
+      "evidence_page_ids": [
+        "nic-contact",
+        "passport-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Contact channels and service help are distinct.",
+      "recommendation": "Separate organisation contact from service support and escalation.",
+      "contract": [
+        "approved_address",
+        "approved_channels",
+        "support_destination",
+        "service_hours"
+      ],
+      "mobile_recommendation": "Make supplied phone/email links usable; wrap long addresses.",
+      "acceptance_checks": [
+        "No invented phone/address; actual opening hours; channel purpose clear."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "policy",
+      "title": "Policy reading page",
+      "evidence_page_ids": [
+        "nic-policies"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Named policy topics appear under separate headings.",
+      "recommendation": "Use approved organisation-specific policy text with ownership and revision metadata.",
+      "contract": [
+        "policy_type",
+        "approved_body",
+        "content_owner",
+        "revision_date"
+      ],
+      "mobile_recommendation": "Use a readable single column and in-page navigation for longer text.",
+      "acceptance_checks": [
+        "Approved wording; accurate revision date; no borrowed privacy promises."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "footer",
+      "title": "Support and ownership footer",
+      "evidence_page_ids": [
+        "nic-contact",
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home",
+        "passport-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Policy/support links and ownership information appear in footer areas.",
+      "recommendation": "Apply the sourced DBIM/GIGW footer requirements with genuine organisation metadata.",
+      "contract": [
+        "support_routes",
+        "policy_routes",
+        "content_owner",
+        "maintainer",
+        "actual_update_date"
+      ],
+      "mobile_recommendation": "Stack link groups without hiding mandatory information.",
+      "acceptance_checks": [
+        "Routes exist; identity accurate; no generated review notes on public pages."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": [
+        {
+          "section": "DBIM 5.6",
+          "relationship": "applicability-review",
+          "rule_id_mapping": "not verified"
+        },
+        {
+          "section": "GIGW 5.1.2",
+          "relationship": "applicability-review",
+          "rule_id_mapping": "not verified"
+        }
+      ]
+    },
+    {
+      "id": "media-control",
+      "title": "Motion controls",
+      "evidence_page_ids": [
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home",
+        "isro-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Banners/news include pause or slide controls.",
+      "recommendation": "Prefer static content; when motion is necessary provide controls and reduced-motion behaviour.",
+      "contract": [
+        "slides",
+        "current_slide",
+        "paused",
+        "accessible_labels"
+      ],
+      "mobile_recommendation": "Keep controls clear of the content and within reachable layout.",
+      "acceptance_checks": [
+        "Keyboard control; pause persists; reduced motion; no essential text only in imagery."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "ministry-profile",
+      "title": "Ministry overview and leadership",
+      "evidence_page_ids": [
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "The reviewed ministry homepages include an overview/mandate area and, on some sites, official profile cards and links to organisation/team information.",
+      "recommendation": "Add this block only when the SRS needs ministry context or supplies approved official profiles. Keep role, name, portrait and destination bound to source data.",
+      "contract": [
+        "approved_ministry_description",
+        "official_profiles[name,role,approved_portrait,profile_route]",
+        "organisation_routes"
+      ],
+      "mobile_recommendation": "Place overview copy before profile cards; stack profiles on phones and keep names/roles readable.",
+      "acceptance_checks": [
+        "No invented officials or quotes; portraits have approved provenance and alt text; all routes exist; missing identity content is omitted or privately flagged."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "offering-tabs",
+      "title": "Tabbed public offerings",
+      "evidence_page_ids": [
+        "mha-home",
+        "ayush-home",
+        "culture-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "The reviewed MHA, Ayush and Culture homepages group content by public offering categories such as services, schemes, vacancies and tenders; visible tab behaviour varies and was not fully tested.",
+      "recommendation": "Use accessible tabs only when categories are genuine and content remains easy to discover. On mobile, preserve a clear, keyboard-operable category control.",
+      "contract": [
+        "categories[id,label,items]",
+        "active_category",
+        "item_destination",
+        "count_when_source_provided"
+      ],
+      "mobile_recommendation": "Allow tabs to wrap or become a horizontal, keyboard-operable tab list without page-level overflow.",
+      "acceptance_checks": [
+        "Arrow/Home/End keyboard movement; correct tab/tabpanel relationships; selected category is visible; no category or counts are invented."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "recent-documents",
+      "title": "Recent documents and publications",
+      "evidence_page_ids": [
+        "mha-home",
+        "ayush-home",
+        "culture-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "These ministry homepages surface recent or grouped public documents alongside notices and offerings.",
+      "recommendation": "Use typed document groups when the SRS or approved records define a library. Include verified title, date, type, size, language and destination only when provided.",
+      "contract": [
+        "documents[id,title,category,publication_date,format,size_bytes,language,url]",
+        "view_all_route"
+      ],
+      "mobile_recommendation": "Use compact stacked records with metadata wrapping; do not use a narrow table on phones.",
+      "acceptance_checks": [
+        "Every file link resolves; metadata is source-backed; dates are not fabricated; no unsupported download or accessibility claim."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "important-links",
+      "title": "Important and related links",
+      "evidence_page_ids": [
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "The reviewed ministry homepages provide a distinct group of links to related government services, organisations or topic portals.",
+      "recommendation": "Use only SRS-required or approved links, label external destinations, and avoid importing the reference ministry’s links.",
+      "contract": [
+        "links[label,destination,external,approved_icon_role]"
+      ],
+      "mobile_recommendation": "Use a one-column list on phones and clearly identify external navigation.",
+      "acceptance_checks": [
+        "Approved destination; external links labelled; meaningful link names; no copied reference-site links."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "social-media",
+      "title": "Official social and video feeds",
+      "evidence_page_ids": [
+        "mha-home",
+        "ayush-home",
+        "culture-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Some reviewed ministry homepages embed social/video feeds; these depend on external services and may load independently.",
+      "recommendation": "Treat feeds as optional. Include only approved project accounts and provide a useful fallback link if embeds are blocked or unavailable.",
+      "contract": [
+        "approved_accounts[platform,url]",
+        "embed_policy",
+        "fallback_destination"
+      ],
+      "mobile_recommendation": "Load embeds lazily and keep them out of the primary task path.",
+      "acceptance_checks": [
+        "Account ownership verified; privacy and loading behaviour reviewed; fallback works; content is not required to complete core tasks."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "scheme-sections",
+      "title": "Scheme detail sections",
+      "evidence_page_ids": [
+        "myscheme-detail"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Benefits, eligibility, exclusions, application process and required documents have separate headings.",
+      "recommendation": "Give each scheme a focused detail page; bind each section to approved scheme data.",
+      "contract": [
+        "scheme[name,owner,benefits,eligibility,exclusions,process,documents,sources]"
+      ],
+      "mobile_recommendation": "Use ordered headings and optional in-page navigation; keep requirements readable.",
+      "acceptance_checks": [
+        "No fabricated benefits or eligibility; exclusions retained; verified application destination; source references."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "tender-records",
+      "title": "Tender and corrigendum records",
+      "evidence_page_ids": [
+        "isro-tenders"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Tender rows carry centre, advertiser, reference, date and document links.",
+      "recommendation": "Keep tender identity and related revisions together, with explicit lifecycle status.",
+      "contract": [
+        "tenders[id,owner,reference,title,published_at,closes_at,status,documents,corrigendum_ids]"
+      ],
+      "mobile_recommendation": "Use stacked records or a labelled table scroll region; prevent page-level overflow.",
+      "acceptance_checks": [
+        "Closing dates verified; timezone supplied; revisions linked; expired records distinguishable."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "document-library",
+      "title": "Document library filters",
+      "evidence_page_ids": [
+        "indiapost-brochures"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Category/search controls precede document format, size and language metadata.",
+      "recommendation": "Provide searchable approved documents with accurate download metadata.",
+      "contract": [
+        "documents[id,title,category,format,size_bytes,language,url,version]",
+        "query",
+        "category_filter"
+      ],
+      "mobile_recommendation": "Wrap document names and show format/size without requiring a wide viewport.",
+      "acceptance_checks": [
+        "Filter/reset/no-results states; accurate file metadata; documents exist; meaningful download label."
+      ],
+      "normative": false,
+      "observed_behaviours": [
+        "Query eOffice reduced the visible table to its matching record.",
+        "A non-matching query displayed an empty state with adjustment guidance."
+      ],
+      "interaction_evidence": "evidence/indiapost-interaction.json",
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "sitemap-tree",
+      "title": "Hierarchical sitemap",
+      "evidence_page_ids": [
+        "nic-sitemap"
+      ],
+      "classification": "observed-pattern",
+      "observation": "Primary and footer navigation are represented as separate nested lists.",
+      "recommendation": "Build the sitemap from actual generated routes and navigation hierarchy.",
+      "contract": [
+        "navigation_tree[label,route,children]",
+        "footer_routes"
+      ],
+      "mobile_recommendation": "Preserve nesting with readable indentation; avoid wide multi-column trees.",
+      "acceptance_checks": [
+        "All intended public routes included; no missing targets; hierarchy matches navigation."
+      ],
+      "normative": false,
+      "evidence_scope": "Page structure observed; recommended behaviour requires independent implementation testing.",
+      "standards_links": []
+    },
+    {
+      "id": "utility-ribbon",
+      "title": "Top utility ribbon",
+      "evidence_page_ids": [
+        "pib-releases",
+        "isro-home",
+        "passport-home",
+        "indiapost-brochures",
+        "nic-home",
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home"
+      ],
+      "classification": "observed-pattern",
+      "observation": "PIB, ISRO, India Post and NIC expose a utility strip above identity/navigation. Passport Seva has a utility strip above a combined identity/navigation band. Controls vary by service.",
+      "recommendation": "Treat the utility strip as a shared shell for appropriate DBIM site families, separate from primary navigation. Include skip access and applicable accessibility/language/support controls; avoid a crowded toolbar.",
+      "contract": [
+        "approved utility links",
+        "supported locales and locale routes",
+        "implemented accessibility controls",
+        "approved support channel when applicable"
+      ],
+      "mobile_recommendation": "Keep essential access controls available; group secondary controls in a labelled menu rather than remove language access or overflow horizontally.",
+      "acceptance_checks": [
+        "Skip link moves focus to main content",
+        "Controls work and have accessible names",
+        "No copied contacts or arbitrary controls",
+        "Keyboard focus remains visible",
+        "No clipped controls at phone width"
+      ],
+      "normative": false
+    },
+    {
+      "id": "language-options",
+      "title": "Language control and translated routes",
+      "evidence_page_ids": [
+        "pib-releases",
+        "isro-home",
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home",
+        "education-home",
+        "myscheme-home",
+        "passport-home",
+        "india-home",
+        "indiapost-brochures"
+      ],
+      "classification": "observed-pattern",
+      "observation": "PIB offers a native language selector; ISRO exposes English/Hindi links; myScheme displays a current-language control; several other sites expose a Language Translator trigger. These are different mechanisms.",
+      "recommendation": "Declare the project language strategy. Show only supported locales; use approved translated content or an explicitly selected translation service. A static English label is not language switching.",
+      "contract": [
+        "supported locale codes and native-language labels",
+        "current locale",
+        "translated navigation and page content",
+        "route mapping and unavailable-translation behaviour"
+      ],
+      "mobile_recommendation": "Retain a clearly labelled language trigger and current locale in the compact header or an accessible utility menu.",
+      "acceptance_checks": [
+        "Language selection changes rendered content and document lang",
+        "Preserve equivalent page where available",
+        "Explain unavailable translations",
+        "Use native language names",
+        "Do not pretend a label or empty menu provides multilingual support"
+      ],
+      "normative": false
+    }
+  ],
+  "templates": [
+    {
+      "id": "ministry-home",
+      "title": "Ministry information homepage",
+      "purpose": "Explain the ministry and prioritise relevant public information.",
+      "match_terms": [
+        "ministry",
+        "department",
+        "public information",
+        "government website"
+      ],
+      "match_weight": 1,
+      "evidence_page_ids": [
+        "meity-home",
+        "mha-home",
+        "ayush-home",
+        "culture-home",
+        "nic-home"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "search",
+        "navigation",
+        "hero",
+        "announcements",
+        "ministry-profile",
+        "offering-tabs",
+        "catalog",
+        "recent-documents",
+        "task-links",
+        "personas",
+        "important-links",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "search",
+        "navigation",
+        "hero",
+        "announcements",
+        "ministry-profile",
+        "offering-tabs",
+        "catalog",
+        "recent-documents",
+        "task-links",
+        "personas",
+        "important-links",
+        "footer"
+      ],
+      "data_contract": [
+        "organisation_identity",
+        "navigation",
+        "introductory_content",
+        "notices",
+        "public_tasks",
+        "audiences",
+        "verified_documents",
+        "approved_destinations"
+      ],
+      "user_flow": [
+        "Home → public task → detail",
+        "Home → dated notice → attachment"
+      ],
+      "asset_roles": [
+        "organisation-logo",
+        "applicable-emblem",
+        "hero-banner",
+        "task-icons",
+        "approved-personas"
+      ],
+      "states": [
+        "content-unavailable",
+        "broken-destination"
+      ],
+      "avoid": [
+        "Do not invent minister names, quotes, news or launch dates."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "organisation_identity",
+          "required_for_complete_page": true,
+          "source": "SRS and approved identity assets",
+          "missing_content_action": "Use project-supported identity; report a private review gap if required identity is absent."
+        },
+        {
+          "field": "navigation",
+          "required_for_complete_page": true,
+          "source": "Planned SRS routes",
+          "missing_content_action": "Use only declared routes and source-backed labels."
+        },
+        {
+          "field": "introductory_content",
+          "required_for_complete_page": false,
+          "source": "SRS or approved public copy",
+          "missing_content_action": "Omit unsupported ministry claims."
+        },
+        {
+          "field": "notices",
+          "required_for_complete_page": false,
+          "source": "Supplied notice records",
+          "missing_content_action": "Omit the module when no notices are supplied; do not invent dates or notices."
+        },
+        {
+          "field": "public_tasks",
+          "required_for_complete_page": false,
+          "source": "SRS journeys and routes",
+          "missing_content_action": "Show only source-required tasks."
+        },
+        {
+          "field": "audiences",
+          "required_for_complete_page": false,
+          "source": "SRS audience/task mapping",
+          "missing_content_action": "Omit audience cards unless they have distinct, supported destinations."
+        },
+        {
+          "field": "verified_documents",
+          "required_for_complete_page": false,
+          "source": "Supplied document records",
+          "missing_content_action": "Omit document lists when no verified records are supplied."
+        },
+        {
+          "field": "approved_destinations",
+          "required_for_complete_page": false,
+          "source": "SRS or approved external-link list",
+          "missing_content_action": "Omit unknown destinations."
+        }
+      ],
+      "sample_template_path": "template-knowledge/samples/dbim-ministry-home/index.html",
+      "render_contract": {
+        "version": 1,
+        "sample_template_path": "template-knowledge/samples/dbim-ministry-home/index.html",
+        "sample_template_files": [
+          "index.html",
+          "styles.css",
+          "tokens.css",
+          "app.js",
+          "data.json",
+          "README.md"
+        ],
+        "purpose": "A reusable DBIM ministry homepage composition. This contract guides generation; it is not a fixed content layout or a DBIM clause.",
+        "shared_shell_order": [
+          "skip-to-content",
+          "utility-ribbon",
+          "approved-identity-and-search",
+          "primary-navigation"
+        ],
+        "core_home_order": [
+          "featured-introduction",
+          "announcement-or-notice",
+          "ministry-overview-if-required",
+          "public-offerings-if-required",
+          "srs-specific-task-links",
+          "footer"
+        ],
+        "visual_composition": {
+          "utility_ribbon": "A slim, full-width top strip for supported language, accessibility and approved utility actions.",
+          "identity_row": "A distinct light identity band: supplied emblem/logo and organisation/ministry names on the left; a labelled search control aligned on the right when required.",
+          "primary_navigation": "A separate horizontal band below identity with SRS-derived grouped links, visible current-page state and a compact accessible phone menu.",
+          "featured_area": "A prominent, wide first content region with a clear heading, concise source-backed introduction, primary task link and supplied relevant banner/image when available. Use a carousel only when the SRS or approved campaign assets support multiple slides.",
+          "content_rhythm": "Use a small number of clearly distinct full-width sections with strong heading hierarchy. Mix relevant card grids, editorial text, notices and document lists; do not repeat identical card grids for unrelated content.",
+          "footer": "A full-width footer using the darkest selected DBIM primary token, with organisation ownership and clearly separated Explore, Support and Policies link groups.",
+          "token_mapping": "Use only supplied DBIM semantic tokens. Do not copy colors, dimensions or font sizes from observed sites as standards."
+        },
+        "visual_acceptance": [
+          "The homepage visibly separates ribbon, identity/search, navigation, featured content and grouped footer.",
+          "The first screenful has a strong ministry identity and a clear primary public task.",
+          "Use supplied approved assets by role; do not substitute invented emblems, portraits or campaign artwork.",
+          "The body has varied, purpose-led sections rather than a generic stack of repeated cards."
+        ],
+        "conditional_modules": {
+          "leadership_profiles": "Include only when required by the SRS and approved names, roles, portraits and destinations are supplied.",
+          "tabbed_offerings": "Include only when multiple real categories are present; each tab must have reachable content and keyboard behaviour.",
+          "recent_documents": "Include only when verified source records and working local/mock destinations are available.",
+          "audience_personas": "Include only when the SRS identifies distinct audiences with distinct tasks or destinations.",
+          "important_links": "Use SRS-defined or approved related destinations only.",
+          "social_or_video": "Optional; require approved organisation accounts and a privacy-aware fallback.",
+          "partner_logos": "Optional; require supplied, approved assets and destinations.",
+          "event_or_quote": "Optional; require approved attribution, exact text, date and destination.",
+          "cookie_controls": "Include only when the generated site configuration actually needs consent choices."
+        },
+        "asset_slots": [
+          "organisation-logo",
+          "applicable-emblem",
+          "co-brand-logo",
+          "hero-image",
+          "category-icon",
+          "persona-illustration",
+          "official-profile-portrait",
+          "partner-logo"
+        ],
+        "asset_rules": [
+          "Use exact supplied or approved toolkit assets; preserve aspect ratio.",
+          "Do not substitute reference-site logos, emblem artwork, portraits, campaign banners or social accounts.",
+          "If a suitable asset is unavailable, use a neutral semantic icon or omit the optional decoration; never display a broken image."
+        ],
+        "content_bindings": [
+          "organisation_name",
+          "ministry_or_department_name",
+          "approved_introductory_copy",
+          "srs_navigation",
+          "source_linked_tasks",
+          "dated_notices_if_supplied",
+          "document_metadata_if_supplied",
+          "approved_personas_if_applicable",
+          "approved_contact_and_policy_links",
+          "actual_content_update_date_if_supplied"
+        ],
+        "interactions": [
+          "Skip link moves focus to main content.",
+          "Search returns matching supplied sample/project content with empty and no-results states.",
+          "Mobile navigation toggles with aria-expanded, Escape dismissal and focus restoration.",
+          "Carousel starts paused; user can move between slides and explicitly start/pause rotation; reduced-motion preference is respected.",
+          "Offering tabs use tab/tabpanel semantics and keyboard navigation.",
+          "Language selection lists only available translations; unavailable translations are disabled or explained.",
+          "Cookie choices are shown only when configured and stored according to the approved privacy design."
+        ],
+        "responsive_contract": [
+          "Desktop: utility, identity/search and navigation remain distinct and scannable.",
+          "Tablet: controls wrap without hiding language or accessibility access.",
+          "Phone: menu collapses, content sections stack, tabs wrap or scroll within their control, footer groups stack, and page-level horizontal overflow is absent."
+        ],
+        "generation_rules": [
+          "The SRS determines which routes, sections, content and actions exist.",
+          "Do not add every observed section automatically; omit unsupported optional modules.",
+          "Do not invent names, dates, notices, statistics, quotes, legal content, services, users or destinations.",
+          "Keep planning text, template notes and reference selection out of public screens.",
+          "Apply applicable DBIM/GIGW rules and the project-selected tokens before this advisory composition.",
+          "Keep public controls functional with local mock data where no backend is requested; label mock-only outcomes clearly."
+        ],
+        "verification": [
+          "Every visible control has a working state and an accessible name.",
+          "All links resolve to declared generated routes or clearly approved external destinations.",
+          "Approved imagery and identity assets are present and have suitable text alternatives.",
+          "Rendered colour and typography are checked against DBIM source tokens separately.",
+          "Review desktop and phone rendering and test keyboard operation."
+        ],
+        "not_a_certification": "Reference-site similarity and this sample do not certify DBIM/GIGW compliance."
+      },
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "conditional-homepage-modules",
+          "acceptance": "Every optional module is supported by an SRS task or approved input; unsupported modules are absent.",
+          "kind": "source-review"
+        },
+        {
+          "check": "sample-adaptation",
+          "acceptance": "No illustrative sample name, date, link, notice or copy remains in generated output.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "portal-home",
+      "title": "Citizen information portal",
+      "purpose": "Help citizens find services and information by topic.",
+      "match_terms": [
+        "citizen portal",
+        "information portal",
+        "service discovery",
+        "topics"
+      ],
+      "match_weight": 2,
+      "evidence_page_ids": [
+        "india-home"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "search",
+        "navigation",
+        "task-links",
+        "catalog",
+        "directory",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "search",
+        "navigation",
+        "task-links",
+        "catalog",
+        "directory",
+        "footer"
+      ],
+      "data_contract": [
+        "topics",
+        "services",
+        "schemes",
+        "directories"
+      ],
+      "user_flow": [
+        "Search → results → detail → verified service destination"
+      ],
+      "asset_roles": [
+        "organisation-logo",
+        "applicable-emblem",
+        "category-icons"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "Do not duplicate the national portal brand or live counts."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "topics",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "services",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "schemes",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "directories",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "department-gateway",
+      "title": "Department gateway",
+      "purpose": "Route visitors to the actual departments named in the SRS.",
+      "match_terms": [
+        "department gateway",
+        "department directory",
+        "departments"
+      ],
+      "match_weight": 3,
+      "evidence_page_ids": [
+        "education-home"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "search",
+        "department-cards",
+        "contact",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "search",
+        "department-cards",
+        "contact",
+        "footer"
+      ],
+      "data_contract": [
+        "departments",
+        "approved_external_destinations"
+      ],
+      "user_flow": [
+        "Home → named department destination"
+      ],
+      "asset_roles": [
+        "applicable-emblem",
+        "department-images"
+      ],
+      "states": [
+        "content-unavailable",
+        "broken-destination"
+      ],
+      "avoid": [
+        "Do not add departments or campaign photos merely to fill the page."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "departments",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "approved_external_destinations",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "scheme-discovery",
+      "title": "Scheme discovery and guidance",
+      "purpose": "Browse schemes and explain eligibility-related discovery.",
+      "match_terms": [
+        "scheme",
+        "schemes",
+        "benefits",
+        "eligibility",
+        "scholarship",
+        "subsidy"
+      ],
+      "match_weight": 3,
+      "evidence_page_ids": [
+        "myscheme-home",
+        "myscheme-find"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "search",
+        "hero",
+        "guided-discovery",
+        "catalog",
+        "process",
+        "faq",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "search",
+        "hero",
+        "guided-discovery",
+        "catalog",
+        "process",
+        "faq",
+        "footer"
+      ],
+      "data_contract": [
+        "schemes",
+        "categories",
+        "verified_eligibility_rules",
+        "question_steps",
+        "application_destinations"
+      ],
+      "user_flow": [
+        "Browse/search → scheme detail",
+        "Guided questions → matches → approved application destination"
+      ],
+      "asset_roles": [
+        "organisation-logo",
+        "category-icons",
+        "process-icons",
+        "approved-personas"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "Do not infer legal eligibility or promise a benefit from incomplete rules."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "schemes",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "categories",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "verified_eligibility_rules",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "question_steps",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "application_destinations",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "service-home",
+      "title": "Transactional service entry",
+      "purpose": "Prioritise application, tracking and help destinations.",
+      "match_terms": [
+        "apply",
+        "application",
+        "appointment",
+        "tracking",
+        "track",
+        "registration",
+        "passport"
+      ],
+      "match_weight": 3,
+      "evidence_page_ids": [
+        "passport-home"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "hero",
+        "task-links",
+        "catalog",
+        "announcements",
+        "contact",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "hero",
+        "task-links",
+        "catalog",
+        "announcements",
+        "contact",
+        "footer"
+      ],
+      "data_contract": [
+        "service_types",
+        "apply_route",
+        "tracking_route",
+        "appointment_route",
+        "approved_help_channels"
+      ],
+      "user_flow": [
+        "Home → service requirements → application entry",
+        "Home → tracking → verified status"
+      ],
+      "asset_roles": [
+        "organisation-logo",
+        "applicable-emblem",
+        "service-icons",
+        "approved-service-illustration"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "No fake successful submission, payment or status; authenticated screens were not reviewed."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "service_types",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "apply_route",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "tracking_route",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "appointment_route",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "approved_help_channels",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "service-detail",
+      "title": "Service catalogue and detail",
+      "purpose": "Explain each service before its start action.",
+      "match_terms": [
+        "services",
+        "service catalogue",
+        "service detail",
+        "offerings",
+        "products"
+      ],
+      "match_weight": 2,
+      "evidence_page_ids": [
+        "nic-home",
+        "nic-service",
+        "passport-home"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "catalog",
+        "service-detail",
+        "attachments",
+        "contact",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "catalog",
+        "service-detail",
+        "attachments",
+        "contact",
+        "footer"
+      ],
+      "data_contract": [
+        "service_records",
+        "requirements",
+        "process",
+        "verified_start_destination"
+      ],
+      "user_flow": [
+        "Catalogue → service → requirements → start"
+      ],
+      "asset_roles": [
+        "service-icons",
+        "approved-service-image"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "Do not render every service as the same generic text."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "service_records",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "requirements",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "process",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "verified_start_destination",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "news-list",
+      "title": "News and release listing",
+      "purpose": "Find dated publications by owning organisation and time.",
+      "match_terms": [
+        "news",
+        "press release",
+        "press releases",
+        "publication",
+        "media",
+        "announcements"
+      ],
+      "match_weight": 2,
+      "evidence_page_ids": [
+        "pib-releases",
+        "pib-home"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "news-filters",
+        "announcements",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "news-filters",
+        "announcements",
+        "footer"
+      ],
+      "data_contract": [
+        "articles",
+        "owner_filter",
+        "date_filter",
+        "pagination"
+      ],
+      "user_flow": [
+        "Choose filters → release list → article"
+      ],
+      "asset_roles": [
+        "publication-icons",
+        "approved-thumbnails"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "Do not copy current official news into generated project content."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "articles",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "owner_filter",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "date_filter",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "pagination",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "research-detail",
+      "title": "Research or project detail",
+      "purpose": "Present a project overview, facts and supporting resources.",
+      "match_terms": [
+        "research",
+        "mission",
+        "project detail",
+        "science",
+        "space",
+        "technical project"
+      ],
+      "match_weight": 2,
+      "evidence_page_ids": [
+        "isro-home",
+        "isro-mission"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "article",
+        "attachments",
+        "contact",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "article",
+        "attachments",
+        "contact",
+        "footer"
+      ],
+      "data_contract": [
+        "project_overview",
+        "verified_facts",
+        "dated_updates",
+        "attachments"
+      ],
+      "user_flow": [
+        "Project list → project facts → resource"
+      ],
+      "asset_roles": [
+        "approved-project-imagery",
+        "document-icons"
+      ],
+      "states": [
+        "content-unavailable",
+        "broken-destination"
+      ],
+      "avoid": [
+        "Do not use unrelated mission photography or invented achievements."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "project_overview",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "verified_facts",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "dated_updates",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "attachments",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "recruitment",
+      "title": "Recruitment and opportunities",
+      "purpose": "Organise genuine notices and their supporting documents.",
+      "match_terms": [
+        "recruitment",
+        "vacancy",
+        "vacancies",
+        "careers",
+        "opportunities",
+        "advertisement"
+      ],
+      "match_weight": 3,
+      "evidence_page_ids": [
+        "isro-careers"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "recruitment",
+        "attachments",
+        "faq",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "recruitment",
+        "attachments",
+        "faq",
+        "footer"
+      ],
+      "data_contract": [
+        "advertisements",
+        "references",
+        "closing_dates",
+        "corrigenda",
+        "verified_apply_urls"
+      ],
+      "user_flow": [
+        "Open notice → eligibility/documents → approved apply destination"
+      ],
+      "asset_roles": [
+        "document-icons"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "Do not invent openings, closing dates or selection outcomes."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "advertisements",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "references",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "closing_dates",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "corrigenda",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "verified_apply_urls",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "directory-contact",
+      "title": "Directory and contact",
+      "purpose": "Find public organisation records and service support.",
+      "match_terms": [
+        "directory",
+        "contact",
+        "contacts",
+        "offices",
+        "helpdesk"
+      ],
+      "match_weight": 1,
+      "evidence_page_ids": [
+        "india-directory",
+        "nic-contact"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "directory",
+        "contact",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "directory",
+        "contact",
+        "footer"
+      ],
+      "data_contract": [
+        "public_directory_records",
+        "approved_contact_channels",
+        "support_routes"
+      ],
+      "user_flow": [
+        "Search/filter → public record → contact channel"
+      ],
+      "asset_roles": [
+        "contact-icons",
+        "approved-location-image"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "Do not copy another organisation’s phone numbers or private contacts."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "public_directory_records",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "approved_contact_channels",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "support_routes",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "policy",
+      "title": "Policy and governance page",
+      "purpose": "Read approved policy content and identify its owner.",
+      "match_terms": [
+        "privacy policy",
+        "website policies",
+        "copyright",
+        "terms",
+        "hyperlink",
+        "policy"
+      ],
+      "match_weight": 1,
+      "evidence_page_ids": [
+        "nic-policies"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "policy",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "policy",
+        "footer"
+      ],
+      "data_contract": [
+        "approved_policy_text",
+        "owner",
+        "actual_revision_date"
+      ],
+      "user_flow": [
+        "Footer → policy → policy section"
+      ],
+      "asset_roles": [
+        "organisation-logo"
+      ],
+      "states": [
+        "content-unavailable",
+        "broken-destination"
+      ],
+      "avoid": [
+        "Never reuse another organisation’s legal promises as project policy."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "approved_policy_text",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "owner",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "actual_revision_date",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "help-faq",
+      "title": "Help and FAQs",
+      "purpose": "Answer domain-specific questions and offer a real support path.",
+      "match_terms": [
+        "help",
+        "faq",
+        "faqs",
+        "questions",
+        "support"
+      ],
+      "match_weight": 1,
+      "evidence_page_ids": [
+        "myscheme-home",
+        "isro-careers",
+        "nic-contact"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "faq",
+        "process",
+        "contact",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "faq",
+        "process",
+        "contact",
+        "footer"
+      ],
+      "data_contract": [
+        "approved_faqs",
+        "process_steps",
+        "support_channels"
+      ],
+      "user_flow": [
+        "Question → answer → related service/support"
+      ],
+      "asset_roles": [
+        "help-icons"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "Do not invent answers, service commitments or unavailable live chat."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "approved_faqs",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "process_steps",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "support_channels",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "scheme-detail",
+      "title": "Scheme detail and application guidance",
+      "purpose": "Explain a single scheme before an application handoff.",
+      "match_terms": [
+        "scheme detail",
+        "benefit details",
+        "scheme documents"
+      ],
+      "match_weight": 2,
+      "evidence_page_ids": [
+        "myscheme-detail"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "scheme-sections",
+        "attachments",
+        "faq",
+        "contact",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "scheme-sections",
+        "attachments",
+        "faq",
+        "contact",
+        "footer"
+      ],
+      "data_contract": [
+        "scheme_record",
+        "approved_eligibility_rules",
+        "exclusions",
+        "document_requirements",
+        "verified_apply_url",
+        "source_references"
+      ],
+      "user_flow": [
+        "Scheme discovery → scheme detail → requirements → verified application destination"
+      ],
+      "asset_roles": [
+        "organisation-logo",
+        "applicable-emblem",
+        "document-icons"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "Never invent scheme rules or equate discovery with an eligibility decision."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "scheme_record",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "approved_eligibility_rules",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "exclusions",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "document_requirements",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "verified_apply_url",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "source_references",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "tender-list",
+      "title": "Tenders and procurement notices",
+      "purpose": "Find notices and their related documents or revisions.",
+      "match_terms": [
+        "tender",
+        "tenders",
+        "procurement",
+        "corrigendum",
+        "vendor"
+      ],
+      "match_weight": 3,
+      "evidence_page_ids": [
+        "isro-tenders"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "tender-records",
+        "attachments",
+        "contact",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "tender-records",
+        "attachments",
+        "contact",
+        "footer"
+      ],
+      "data_contract": [
+        "tender_records",
+        "verified_dates",
+        "document_metadata",
+        "corrigendum_relations"
+      ],
+      "user_flow": [
+        "Search/filter → notice → tender/corrigendum → verified procurement destination"
+      ],
+      "asset_roles": [
+        "document-icons",
+        "organisation-logo"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "No invented tenders, financial commitments or bidding success."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "tender_records",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "verified_dates",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "document_metadata",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "corrigendum_relations",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "document-library",
+      "title": "Documents and downloads",
+      "purpose": "Browse approved documents by category and query.",
+      "match_terms": [
+        "documents",
+        "downloads",
+        "brochures",
+        "document library",
+        "reports"
+      ],
+      "match_weight": 2,
+      "evidence_page_ids": [
+        "indiapost-brochures"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "document-library",
+        "attachments",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "document-library",
+        "attachments",
+        "footer"
+      ],
+      "data_contract": [
+        "document_records",
+        "category_taxonomy",
+        "verified_file_metadata"
+      ],
+      "user_flow": [
+        "Category/query → document record → accessible view/download"
+      ],
+      "asset_roles": [
+        "document-icons"
+      ],
+      "states": [
+        "loading",
+        "empty-results",
+        "fetch-error",
+        "invalid-input",
+        "service-unavailable"
+      ],
+      "avoid": [
+        "Do not fabricate files, sizes or accessibility alternatives."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "document_records",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "category_taxonomy",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "verified_file_metadata",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    },
+    {
+      "id": "sitemap",
+      "title": "Hierarchical sitemap",
+      "purpose": "Find public routes through the actual site hierarchy.",
+      "match_terms": [
+        "sitemap",
+        "site map"
+      ],
+      "match_weight": 1,
+      "evidence_page_ids": [
+        "nic-sitemap"
+      ],
+      "classification": "proposed-blueprint",
+      "normative": false,
+      "implementation_status": "generation-guidance; not a production component",
+      "desktop_sections": [
+        "identity",
+        "navigation",
+        "sitemap-tree",
+        "footer"
+      ],
+      "mobile_sections": [
+        "identity",
+        "navigation",
+        "sitemap-tree",
+        "footer"
+      ],
+      "data_contract": [
+        "navigation_tree",
+        "public_route_manifest",
+        "footer_routes"
+      ],
+      "user_flow": [
+        "Sitemap → grouped route → page"
+      ],
+      "asset_roles": [
+        "organisation-logo"
+      ],
+      "states": [
+        "content-unavailable",
+        "broken-destination"
+      ],
+      "avoid": [
+        "No links to undeclared or inaccessible routes."
+      ],
+      "content_policy": "Only SRS-confirmed product content and approved supplied assets.",
+      "responsive_guidance": "Reflow to one column, preserve reading/action order, wrap text; no page-level horizontal overflow.",
+      "standards_precedence": "DBIM/GIGW source rules and approved design tokens override all reference-site choices.",
+      "binding_contract": [
+        {
+          "field": "navigation_tree",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "public_route_manifest",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        },
+        {
+          "field": "footer_routes",
+          "required_for_complete_page": true,
+          "source": "SRS or approved project input",
+          "missing_content_action": "Ask/review or omit unsupported claims; never invent content."
+        }
+      ],
+      "quality_gates": [
+        {
+          "check": "page-purpose",
+          "acceptance": "Every section supports a named SRS task or required standards element.",
+          "kind": "design-recommendation"
+        },
+        {
+          "check": "content-and-identity",
+          "acceptance": "Claims, government marks, dates, contacts and legal content have approved project provenance.",
+          "kind": "manual-review"
+        },
+        {
+          "check": "routes-and-states",
+          "acceptance": "Destinations exist; applicable empty/error/loading states work; no false operation success.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "mobile-and-keyboard",
+          "acceptance": "No page-level horizontal overflow; focus and controls remain usable at phone width and with keyboard.",
+          "kind": "implementation-test"
+        },
+        {
+          "check": "standards-tokens",
+          "acceptance": "Applicable source DBIM/GIGW rules and token references verified independently.",
+          "kind": "standards-review"
+        },
+        {
+          "check": "screen-content",
+          "acceptance": "No SRS text, prompts, reference-selection metadata or implementation notes appear in public UI.",
+          "kind": "implementation-test"
+        }
+      ],
+      "evidence_scope": "Reviewed public page structures; blueprint behaviours are proposed, not audited source behaviour."
+    }
+  ],
+  "asset_contracts": [
+    {
+      "role": "organisation-logo",
+      "source": "project upload or exact identity match in approved DBIM toolkit",
+      "required_inputs": [
+        "organisation identity",
+        "asset approval",
+        "original aspect ratio"
+      ]
+    },
+    {
+      "role": "applicable-emblem",
+      "source": "provided/approved emblem appropriate to government entity",
+      "required_inputs": [
+        "organisation type",
+        "jurisdiction",
+        "approved emblem"
+      ]
+    },
+    {
+      "role": "icons",
+      "source": "existing DBIM toolkit or supplied icon set",
+      "required_inputs": [
+        "semantic role",
+        "consistent family",
+        "decorative vs informative alt decision"
+      ]
+    },
+    {
+      "role": "personas",
+      "source": "existing DBIM toolkit or supplied illustrations",
+      "required_inputs": [
+        "SRS audience mapping",
+        "purpose-specific destination",
+        "image approval"
+      ]
+    },
+    {
+      "role": "imagery",
+      "source": "approved user/project resource",
+      "required_inputs": [
+        "permission",
+        "relevance",
+        "alt/caption",
+        "crop safe area"
+      ]
+    },
+    {
+      "role": "fonts-and-colours",
+      "source": "existing DBIM source-derived design tokens in DBIM mode",
+      "required_inputs": [
+        "token reference",
+        "font files",
+        "contrast validation"
+      ]
+    }
+  ],
+  "attempted_sources": [
+    {
+      "url": "https://www.mohfw.gov.in/",
+      "status": "not-in-template-evidence",
+      "reason": "Only partial shell loaded; language-domain redirect prevented a reliable content review.",
+      "reviewed_at": "2026-10-07"
+    },
+    {
+      "url": "https://rural.gov.in/",
+      "status": "not-in-template-evidence",
+      "reason": "Text extraction had no usable page structure.",
+      "reviewed_at": "2026-10-07"
+    },
+    {
+      "url": "https://www.mygov.in/",
+      "status": "not-in-template-evidence",
+      "reason": "Web retrieval timed out; not counted as reviewed.",
+      "reviewed_at": "2026-10-07"
+    },
+    {
+      "url": "https://services.india.gov.in/",
+      "status": "not-in-template-evidence",
+      "reason": "Web retrieval timed out; not counted as reviewed.",
+      "reviewed_at": "2026-10-07"
+    },
+    {
+      "url": "https://www.morth.nic.in/",
+      "status": "not-in-template-evidence",
+      "reason": "Retrieval failed; not counted as reviewed.",
+      "reviewed_at": "2026-10-07"
+    },
+    {
+      "url": "https://www.meity.gov.in/offerings/tenders",
+      "status": "not-in-template-evidence",
+      "reason": "Browser did not render a reliable listing; tender-page blueprint deferred.",
+      "reviewed_at": "2026-10-07"
+    }
+  ],
+  "captures": [
+    {
+      "file": "education-home.png",
+      "sha256": "62c13885af30b6efa9d34146143c4c680874ed5289583539e6daca28b109cbd8",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "health-home.png",
+      "sha256": "3feda1912fecb9ee4717bef2018d9e6dc8a6111eabab9fffbd45ab50bc9636b7",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "india-home.png",
+      "sha256": "89b3a4611eeea3f364af6c1a750265387710b8cedc2642710f0909b813009c66",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "indiapost-brochures.png",
+      "sha256": "390bd8aa056fa4c0c594c47c7bc66f7f54c8b9f681efa8831fbeb5effbb4ce2f",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "isro-home.png",
+      "sha256": "d92c42a7fcfa384b9831de55c68b10c465089c593ffe3b4266b0bf07e7e2ce53",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "isro-mobile.png",
+      "sha256": "5b8609796ebaffceb0478212ecdd245f0f99616ec6daaf34d828855eaca7d403",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "meity-home.png",
+      "sha256": "ad008c6abedc0c206ba9ed1c43db7f7404ccc0213d23e3d7a7247d629c564029",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "myscheme-detail.png",
+      "sha256": "dc727ce99432a0bc9cfd8411ce28e4f0cb89caa6f3cfd582144893e7ad67ab39",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "myscheme-find.png",
+      "sha256": "60d611659da2651753fbf3cc2eaa423811a28831f47a1c402747b596d5b8121a",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "myscheme-home.png",
+      "sha256": "9f1a4a00af8df0b431beb895e8f2a14234c3edc93f5fb9208f460776914fba5d",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "myscheme-mobile.png",
+      "sha256": "c7ec32e3edcdb8f82335c223e592f89b289bd637cdd990456eb58e984cfa5287",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "nic-home.png",
+      "sha256": "28f4b1837996c61f3bbd8ad4409426f687e7750e11e8ace603194f1b902b6df5",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "passport-home.png",
+      "sha256": "d1f43d78ba8adbb59436348fba8dfcd88186d633e391a0f3ea7bac29bf156309",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "passport-mobile.png",
+      "sha256": "147dab6161f77c2caeebd943fc7f56aad970562b3880d5a870c6292ba6c7a340",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    },
+    {
+      "file": "pib-releases.png",
+      "sha256": "21f0fcd5d4bc0c17d9ff289cc9e2bf64560e07203722fbc6d41f12e2b78f1371",
+      "kind": "research-screenshot",
+      "reuse": "Evidence only; not an approved generated UI asset."
+    }
+  ],
+  "header_observations": {
+    "reviewed_at": "2026-10-07",
+    "classification": "observed-pattern",
+    "normative": false,
+    "method": "Read-only browser header review at 1280px; DOM labels and vertical positions support observations, not prescribed dimensions.",
+    "limitations": [
+      "Controls were observed, not functionally tested.",
+      "Absence from the sampled top region is not proof of absence across a website.",
+      "Translation widget availability is not proof of reviewed translated content."
+    ],
+    "sites": [
+      {
+        "site": "pib",
+        "reviewed_at": "2026-10-07",
+        "scope": "Visible top controls; observation, not a standards audit",
+        "controls": [
+          {
+            "label": "Skip to Content",
+            "top": 6,
+            "type": "a"
+          },
+          {
+            "label": "Home",
+            "top": 14,
+            "type": "a"
+          },
+          {
+            "label": "Subscribe Release Form",
+            "top": 14,
+            "type": "a"
+          },
+          {
+            "label": "View RSS Feeds",
+            "top": 14,
+            "type": "a"
+          },
+          {
+            "label": "Accessibility Statement",
+            "top": 21,
+            "type": "a"
+          },
+          {
+            "label": "Screen Reader Access",
+            "top": 21,
+            "type": "a"
+          },
+          {
+            "label": "Region Selection",
+            "top": 21,
+            "type": "select"
+          },
+          {
+            "label": "Language Selection",
+            "top": 21,
+            "type": "select"
+          },
+          {
+            "label": "Change Font Size",
+            "top": 14,
+            "type": "a"
+          },
+          {
+            "label": "Color Theme",
+            "top": 14,
+            "type": "a"
+          },
+          {
+            "label": "Search",
+            "top": 14,
+            "type": "input"
+          },
+          {
+            "label": "Search",
+            "top": 14,
+            "type": "button"
+          },
+          {
+            "label": "Sitemap",
+            "top": 14,
+            "type": "a"
+          },
+          {
+            "label": "Indian Emblem",
+            "top": 78,
+            "type": "a"
+          },
+          {
+            "label": "Press Information Bureau",
+            "top": 77,
+            "type": "a"
+          },
+          {
+            "label": "Home",
+            "top": 180,
+            "type": "a"
+          },
+          {
+            "label": "About Us",
+            "top": 180,
+            "type": "a"
+          },
+          {
+            "label": "Press Releases",
+            "top": 180,
+            "type": "a"
+          },
+          {
+            "label": "Gallery",
+            "top": 180,
+            "type": "a"
+          },
+          {
+            "label": "Research Unit",
+            "top": 180,
+            "type": "a"
+          },
+          {
+            "label": "Media Facilitation",
+            "top": 180,
+            "type": "a"
+          },
+          {
+            "label": "Archives",
+            "top": 180,
+            "type": "a"
+          },
+          {
+            "label": "Fact Check Unit",
+            "top": 180,
+            "type": "a"
+          }
+        ],
+        "url": "https://www.pib.gov.in/allRel.aspx?reg=3&lang=1",
+        "viewport": 1280
+      },
+      {
+        "site": "isro",
+        "reviewed_at": "2026-10-07",
+        "scope": "Visible top controls; observation, not a standards audit",
+        "controls": [
+          {
+            "label": "English",
+            "top": 11,
+            "type": "a"
+          },
+          {
+            "label": "Hindi",
+            "top": 13,
+            "type": "a"
+          },
+          {
+            "label": "Sitemap",
+            "top": 11,
+            "type": "a"
+          },
+          {
+            "label": "Contact Us",
+            "top": 11,
+            "type": "a"
+          },
+          {
+            "label": "Feedback",
+            "top": 11,
+            "type": "a"
+          },
+          {
+            "label": "RTI",
+            "top": 11,
+            "type": "a"
+          },
+          {
+            "label": "Career",
+            "top": 11,
+            "type": "a"
+          },
+          {
+            "label": "Tender",
+            "top": 11,
+            "type": "a"
+          },
+          {
+            "label": "FAQ",
+            "top": 11,
+            "type": "a"
+          },
+          {
+            "label": "Visit ISRO on Facebook",
+            "top": 12,
+            "type": "a"
+          },
+          {
+            "label": "Visit ISRO on X",
+            "top": 12,
+            "type": "a"
+          },
+          {
+            "label": "Visit ISRO on Youtube",
+            "top": 12,
+            "type": "a"
+          },
+          {
+            "label": "Instagram",
+            "top": 12,
+            "type": "a"
+          },
+          {
+            "label": "Font size increase",
+            "top": 12,
+            "type": "a"
+          },
+          {
+            "label": "Normal font size",
+            "top": 12,
+            "type": "a"
+          },
+          {
+            "label": "Font size decrease",
+            "top": 12,
+            "type": "a"
+          },
+          {
+            "label": "Skip to main content",
+            "top": 12,
+            "type": "a"
+          },
+          {
+            "label": "ISRO DOS Home",
+            "top": 2,
+            "type": "a"
+          },
+          {
+            "label": "Government of India",
+            "top": 2,
+            "type": "a"
+          },
+          {
+            "label": "Home",
+            "top": 125,
+            "type": "a"
+          },
+          {
+            "label": "About",
+            "top": 125,
+            "type": "a"
+          },
+          {
+            "label": "Activities",
+            "top": 125,
+            "type": "a"
+          },
+          {
+            "label": "Services",
+            "top": 125,
+            "type": "a"
+          },
+          {
+            "label": "Programmes",
+            "top": 125,
+            "type": "a"
+          },
+          {
+            "label": "Resources",
+            "top": 125,
+            "type": "a"
+          },
+          {
+            "label": "Engagements",
+            "top": 125,
+            "type": "a"
+          },
+          {
+            "label": "Search",
+            "top": 138,
+            "type": "input"
+          },
+          {
+            "label": "Close popup",
+            "top": 233,
+            "type": "button"
+          }
+        ],
+        "url": "https://www.isro.gov.in/",
+        "viewport": 1280
+      },
+      {
+        "site": "indiapost",
+        "reviewed_at": "2026-10-07",
+        "scope": "Visible top controls; observation, not a standards audit",
+        "controls": [
+          {
+            "label": "Skip to main content",
+            "top": 16,
+            "type": "a"
+          },
+          {
+            "label": "भारत सरकार - External site that opens in a new window",
+            "top": 9,
+            "type": "a"
+          },
+          {
+            "label": "Government of India - External site that opens in a new window",
+            "top": 33,
+            "type": "a"
+          },
+          {
+            "label": "Language Translator",
+            "top": 16,
+            "type": "button"
+          },
+          {
+            "label": "Accessibility Links",
+            "top": 12,
+            "type": "button"
+          },
+          {
+            "label": "Open login menu",
+            "top": 16,
+            "type": "button"
+          },
+          {
+            "label": "Department of Posts, Government of India, Ministry of Communications",
+            "top": 73,
+            "type": "a"
+          },
+          {
+            "label": "Search",
+            "top": 124,
+            "type": "input"
+          },
+          {
+            "label": "Swachh Bharath",
+            "top": 107,
+            "type": "a"
+          },
+          {
+            "label": "Digital India",
+            "top": 110,
+            "type": "a"
+          }
+        ],
+        "url": "https://www.indiapost.gov.in/media/brochures",
+        "viewport": 1280
+      },
+      {
+        "site": "nic",
+        "reviewed_at": "2026-10-07",
+        "scope": "Visible top controls; observation, not a standards audit",
+        "controls": [
+          {
+            "label": "Skip to main content",
+            "top": 4,
+            "type": "a"
+          },
+          {
+            "label": "Accessibility Links",
+            "top": 4,
+            "type": "button"
+          },
+          {
+            "label": "Ministry of Electronics and Information Technology - External site that opens in a new win",
+            "top": 1,
+            "type": "a"
+          },
+          {
+            "label": "Go to home",
+            "top": 50,
+            "type": "a"
+          },
+          {
+            "label": "Search",
+            "top": 67,
+            "type": "input"
+          },
+          {
+            "label": "Search",
+            "top": 76,
+            "type": "button"
+          },
+          {
+            "label": "Swach Bharat Abhiyan - External site that opens in a new window",
+            "top": 58,
+            "type": "a"
+          },
+          {
+            "label": "Digital India Power to Empower - External site that opens in a new window",
+            "top": 58,
+            "type": "a"
+          },
+          {
+            "label": "Home",
+            "top": 136,
+            "type": "a"
+          },
+          {
+            "label": "About Us",
+            "top": 136,
+            "type": "a"
+          },
+          {
+            "label": "Offerings",
+            "top": 136,
+            "type": "a"
+          },
+          {
+            "label": "Media",
+            "top": 136,
+            "type": "a"
+          },
+          {
+            "label": "Documents",
+            "top": 136,
+            "type": "a"
+          },
+          {
+            "label": "Connect",
+            "top": 136,
+            "type": "a"
+          },
+          {
+            "label": "External Link that opens in a new window",
+            "top": 184,
+            "type": "a"
+          },
+          {
+            "label": "https://napix.gov.in/ - External site that opens in a new window",
+            "top": 184,
+            "type": "a"
+          },
+          {
+            "label": "Pause",
+            "top": 196,
+            "type": "a"
+          }
+        ],
+        "url": "https://xn--m1bet4hqd2b.xn--11b7cb3a6a.xn--h2brj9c/",
+        "viewport": 1280
+      },
+      {
+        "site": "meity",
+        "reviewed_at": "2026-10-07",
+        "scope": "Visible top controls; observation, not a standards audit",
+        "controls": [
+          {
+            "label": "मुख्य सामग्री पर जाएँ",
+            "top": 62,
+            "type": "a"
+          },
+          {
+            "label": "भाषा अनुवादक",
+            "top": 59,
+            "type": "button"
+          },
+          {
+            "label": "Accessibility panel",
+            "top": 56,
+            "type": "button"
+          },
+          {
+            "label": "भारत सरकार\n\nइलेक्ट्रॉनिकी और सूचना प्रौद्योगिकी मंत्रालय",
+            "top": 10,
+            "type": "a"
+          },
+          {
+            "label": "search",
+            "top": 72,
+            "type": "input"
+          },
+          {
+            "label": "खोजें",
+            "top": 68,
+            "type": "button"
+          },
+          {
+            "label": "3सी456855बी01बीडी15ई42ई99बी93982बी5सी18",
+            "top": 51,
+            "type": "a"
+          },
+          {
+            "label": "मुख्य प्रष्ठ",
+            "top": 121,
+            "type": "a"
+          },
+          {
+            "label": "मंत्रालय\n\nexpand_more",
+            "top": 119,
+            "type": "button"
+          },
+          {
+            "label": "पेशकशें\n\nexpand_more",
+            "top": 119,
+            "type": "button"
+          },
+          {
+            "label": "दस्तावेज़\n\nexpand_more",
+            "top": 119,
+            "type": "button"
+          },
+          {
+            "label": "मीडिया\n\nexpand_more",
+            "top": 119,
+            "type": "button"
+          },
+          {
+            "label": "जुड़ें\n\nexpand_more",
+            "top": 119,
+            "type": "button"
+          },
+          {
+            "label": "Play video: Video",
+            "top": 181,
+            "type": "a"
+          }
+        ],
+        "url": "https://www.xn--m1bdba5a7gresc7dsa.xn--11b7cb3a6a.xn--h2brj9c/",
+        "viewport": 1280
+      },
+      {
+        "site": "education",
+        "reviewed_at": "2026-10-07",
+        "scope": "Visible top controls; observation, not a standards audit",
+        "controls": [
+          {
+            "label": "Skip to main Content",
+            "top": 49,
+            "type": "a"
+          },
+          {
+            "label": "Language Translator",
+            "top": 46,
+            "type": "button"
+          },
+          {
+            "label": "Accessibility panel",
+            "top": 43,
+            "type": "button"
+          },
+          {
+            "label": "Government of India\n\n\nMinistry of Education",
+            "top": 10,
+            "type": "a"
+          },
+          {
+            "label": "search",
+            "top": 43,
+            "type": "input"
+          },
+          {
+            "label": "Search",
+            "top": 39,
+            "type": "button"
+          },
+          {
+            "label": "National Portal Of India",
+            "top": 132,
+            "type": "a"
+          }
+        ],
+        "url": "https://www.education.gov.in/",
+        "viewport": 1280
+      },
+      {
+        "site_id": "myscheme",
+        "controls": [
+          {
+            "label": "Ministry of Electronics and Information Technology",
+            "top": 14,
+            "type": "a"
+          },
+          {
+            "label": "Action Button",
+            "top": 22,
+            "type": "button"
+          },
+          {
+            "label": "Digital India Corporation",
+            "top": 18,
+            "type": "a"
+          },
+          {
+            "label": "Action Button",
+            "top": 12,
+            "type": "button"
+          },
+          {
+            "label": "Sign In",
+            "top": 18,
+            "type": "button"
+          },
+          {
+            "label": "Light Mode",
+            "top": 24,
+            "type": "button"
+          },
+          {
+            "label": "Previous slide",
+            "top": 213,
+            "type": "button"
+          },
+          {
+            "label": "Next slide",
+            "top": 213,
+            "type": "button"
+          },
+          {
+            "label": "Upgrade to latest version",
+            "top": 19,
+            "type": "a"
+          },
+          {
+            "label": "Close main navigation panel",
+            "top": 26,
+            "type": "button"
+          },
+          {
+            "label": "Dismiss upgrade notice",
+            "top": 89,
+            "type": "button"
+          },
+          {
+            "label": "Get more details",
+            "top": 172,
+            "type": "a"
+          },
+          {
+            "label": "Bigger Text",
+            "top": 238,
+            "type": "button"
+          },
+          {
+            "label": "Smaller Text",
+            "top": 238,
+            "type": "button"
+          },
+          {
+            "label": "Text Spacing",
+            "top": 238,
+            "type": "button"
+          },
+          {
+            "label": "Accessibility Options",
+            "top": 72,
+            "type": "button"
+          }
+        ],
+        "url": "https://www.myscheme.gov.in/",
+        "viewport": 1280,
+        "note": "Compact identity/search/sign-in/current-language row. Categories, states and ministries are body discovery filters, not primary navigation. Language switching not tested."
+      },
+      {
+        "site_id": "passport",
+        "controls": [
+          {
+            "label": "Skip to Main Content |",
+            "top": 10,
+            "type": "a"
+          },
+          {
+            "label": "About Us",
+            "top": 62,
+            "type": "a"
+          },
+          {
+            "label": "Passport Offices",
+            "top": 62,
+            "type": "a"
+          },
+          {
+            "label": "Services",
+            "top": 62,
+            "type": "a"
+          },
+          {
+            "label": "Useful Links",
+            "top": 62,
+            "type": "a"
+          },
+          {
+            "label": "Contact Us",
+            "top": 62,
+            "type": "a"
+          },
+          {
+            "label": "Search",
+            "top": 44,
+            "type": "input"
+          },
+          {
+            "label": "Login",
+            "top": 49,
+            "type": "a"
+          },
+          {
+            "label": "Login",
+            "top": 49,
+            "type": "button"
+          },
+          {
+            "label": "Register",
+            "top": 49,
+            "type": "a"
+          },
+          {
+            "label": "Register",
+            "top": 49,
+            "type": "button"
+          },
+          {
+            "label": "Close",
+            "top": 98,
+            "type": "button"
+          },
+          {
+            "label": "Hindi",
+            "top": 209,
+            "type": "a"
+          },
+          {
+            "label": "English",
+            "top": 209,
+            "type": "a"
+          },
+          {
+            "label": "Hindi",
+            "top": 230,
+            "type": "a"
+          },
+          {
+            "label": "English",
+            "top": 230,
+            "type": "a"
+          }
+        ],
+        "url": "https://www.passportindia.gov.in/psp",
+        "viewport": 1280,
+        "note": "Utility ribbon includes time, skip link, screen-reader/sitemap labels, text sizing, Hindi and call centre. Identity, primary navigation, search and login/register share the next band. Visible controls not functionally tested."
+      },
+      {
+        "site_id": "india",
+        "controls": [
+          {
+            "label": "Skip to main content",
+            "top": 38,
+            "type": "button"
+          },
+          {
+            "label": "Calendar Widget",
+            "top": 38,
+            "type": "button"
+          },
+          {
+            "label": "Accessibility",
+            "top": 38,
+            "type": "button"
+          },
+          {
+            "label": "Language Translator",
+            "top": 42,
+            "type": "button"
+          },
+          {
+            "label": "Menu Bar",
+            "top": 32,
+            "type": "button"
+          },
+          {
+            "label": "Translation Feedback",
+            "top": 191,
+            "type": "button"
+          },
+          {
+            "label": "CPGRAMS",
+            "top": 240,
+            "type": "a"
+          }
+        ],
+        "url": "https://www.india.gov.in/",
+        "viewport": 1280,
+        "note": "Compact utility controls: skip, calendar, accessibility, language translator and menu button. Large search-led identity area. Conventional horizontal primary navigation not observed; menu contents and translation behaviour not tested."
+      }
+    ]
+  },
+  "header_review": "header-pattern-review.md",
+  "interaction_evidence": {
+    "url": "https://www.indiapost.gov.in/media/brochures",
+    "reviewed_at": "2026-10-07",
+    "scope": "Public document search only; no file downloaded",
+    "query_test": {
+      "query": "eOffice",
+      "observed": "S.No\tTitle\tCategory\tSize\tFormat\tAction\n1\teOffice\tDigital\t4 MB\tPDF\t\nView\nEnglish version"
+    },
+    "empty_test": {
+      "query": "no-matching-brochure",
+      "observed": "No Brochures found\n\nTry adjusting your search query or filter category."
+    }
+  },
+  "mobile_observations": [
+    {
+      "site": "isro",
+      "checked_at": "2026-10-07",
+      "kind": "observation-not-standard",
+      "bodyFont": "Helvetica, \"Verdana Arial\", sans-serif",
+      "bodyFontSize": "16px",
+      "documentWidth": 375,
+      "h1": [
+        {
+          "size": "14px",
+          "text": "भारतीय अंतरिक्ष अनुसंधान संगठन"
+        },
+        {
+          "size": "14px",
+          "text": "Indian Space Research Organisation"
+        }
+      ],
+      "url": "https://www.isro.gov.in/",
+      "viewport": 390,
+      "note": "Language dialog dismissed; layout sample only, not an accessibility audit"
+    },
+    {
+      "site": "passport",
+      "checked_at": "2026-10-07",
+      "kind": "observation-not-standard",
+      "bodyFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+      "bodyFontSize": "14px",
+      "documentWidth": 385,
+      "h1": [],
+      "url": "https://www.passportindia.gov.in/psp",
+      "viewport": 390,
+      "note": "Visible quick-link row clipping and bottom horizontal scrollbar require further review; DOM width alone is insufficient"
+    },
+    {
+      "site": "myscheme",
+      "checked_at": "2026-10-07",
+      "kind": "observation-not-standard",
+      "bodyFont": "Mulish, system-ui, sans-serif",
+      "bodyFontSize": "16px",
+      "documentWidth": 376,
+      "h1": [
+        {
+          "size": "16px",
+          "text": ""
+        }
+      ],
+      "url": "https://www.myscheme.gov.in/",
+      "viewport": 390,
+      "note": "Category section still loading in captured sample; search/header crowding requires review"
+    }
+  ],
+  "limitations": [
+    "Public pages only; no authenticated journeys or backend behaviour audited.",
+    "The reviewed sites and selected pages are a starting corpus, not a census of government websites.",
+    "Blueprints and the runnable sample are curated design guidance, not production-ready application code.",
+    "Phone-width samples are observations, not accessibility or compliance certification.",
+    "Dynamic or unavailable content is explicitly recorded. No copied official identity/content is supplied for generation."
+  ]
+}

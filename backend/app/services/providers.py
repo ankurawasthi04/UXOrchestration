@@ -1,0 +1,27 @@
+PROVIDERS = [
+    {"id": "openai", "name": "OpenAI", "protocol": "openai", "api_base_url": "https://api.openai.com/v1", "model": "gpt-4o-mini"},
+    {"id": "eyq-incubator", "name": "EY Incubator", "protocol": "eyq", "api_base_url": "https://eyq-incubator.asiapac.fabric.ey.com/eyq/as/api", "model": "gpt-4o-mini", "api_version": "2024-10-21"},
+    {"id": "azure-openai", "name": "Azure OpenAI", "protocol": "azure", "api_base_url": "https://YOUR-RESOURCE.openai.azure.com", "model": "YOUR-DEPLOYMENT-NAME"},
+    {"id": "anthropic", "name": "Anthropic Claude", "protocol": "anthropic", "api_base_url": "https://api.anthropic.com/v1", "model": "claude-3-7-sonnet-latest"},
+    {"id": "google-gemini", "name": "Google Gemini", "protocol": "gemini", "api_base_url": "https://generativelanguage.googleapis.com/v1beta", "model": "gemini-2.5-flash"},
+    {"id": "xai", "name": "xAI Grok", "protocol": "openai", "api_base_url": "https://api.x.ai/v1", "model": "grok-3-mini"},
+    {"id": "groq", "name": "Groq", "protocol": "openai", "api_base_url": "https://api.groq.com/openai/v1", "model": "llama-3.3-70b-versatile"},
+    {"id": "deepseek", "name": "DeepSeek", "protocol": "openai", "api_base_url": "https://api.deepseek.com/v1", "model": "deepseek-chat"},
+    {"id": "mistral", "name": "Mistral AI", "protocol": "openai", "api_base_url": "https://api.mistral.ai/v1", "model": "mistral-small-latest"},
+    {"id": "openrouter", "name": "OpenRouter", "protocol": "openai", "api_base_url": "https://openrouter.ai/api/v1", "model": "openai/gpt-4o-mini"},
+    {"id": "together", "name": "Together AI", "protocol": "openai", "api_base_url": "https://api.together.xyz/v1", "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo"},
+    {"id": "fireworks", "name": "Fireworks AI", "protocol": "openai", "api_base_url": "https://api.fireworks.ai/inference/v1", "model": "accounts/fireworks/models/llama-v3p3-70b-instruct"},
+    {"id": "cerebras", "name": "Cerebras", "protocol": "openai", "api_base_url": "https://api.cerebras.ai/v1", "model": "llama-3.3-70b"},
+    {"id": "perplexity", "name": "Perplexity", "protocol": "openai", "api_base_url": "https://api.perplexity.ai", "model": "sonar"},
+    {"id": "sambanova", "name": "SambaNova", "protocol": "openai", "api_base_url": "https://api.sambanova.ai/v1", "model": "Meta-Llama-3.3-70B-Instruct"},
+    {"id": "cohere", "name": "Cohere", "protocol": "openai", "api_base_url": "https://api.cohere.com/compatibility/v1", "model": "command-a-03-2025"},
+    {"id": "inception", "name": "Inception Labs", "protocol": "openai", "api_base_url": "https://api.inceptionlabs.ai/v1", "model": "mercury-coder-small"},
+    {"id": "nvidia-nim", "name": "NVIDIA NIM", "protocol": "openai", "api_base_url": "https://integrate.api.nvidia.com/v1", "model": "meta/llama-3.3-70b-instruct"},
+    {"id": "huggingface", "name": "Hugging Face Inference", "protocol": "openai", "api_base_url": "https://router.huggingface.co/v1", "model": "Qwen/Qwen2.5-Coder-32B-Instruct"},
+    {"id": "novita", "name": "Novita AI", "protocol": "openai", "api_base_url": "https://api.novita.ai/openai/v1", "model": "deepseek/deepseek-v4.1-flash"},
+    {"id": "ollama", "name": "Ollama (local)", "protocol": "openai", "api_base_url": "http://localhost:11434/v1", "model": "llama3.2"},
+    {"id": "lm-studio", "name": "LM Studio (local)", "protocol": "openai", "api_base_url": "http://localhost:1234/v1", "model": "local-model"},
+    {"id": "custom", "name": "Custom OpenAI-compatible", "protocol": "openai", "api_base_url": "https://api.example.com/v1", "model": ""},
+]
+
+PROVIDER_BY_ID = {provider["id"]: provider for provider in PROVIDERS}

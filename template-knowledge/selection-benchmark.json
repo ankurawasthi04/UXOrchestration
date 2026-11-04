@@ -1,0 +1,79 @@
+[
+  {
+    "requirements_fixture": "Scholarship scheme eligibility and benefits",
+    "expected": "scheme-discovery",
+    "selected": "scheme-discovery",
+    "confidence": "medium",
+    "passed": true
+  },
+  {
+    "requirements_fixture": "Apply for passport and track application",
+    "expected": "service-home",
+    "selected": "service-home",
+    "confidence": "medium",
+    "passed": true
+  },
+  {
+    "requirements_fixture": "Procurement tender notices and corrigendum",
+    "expected": "tender-list",
+    "selected": "tender-list",
+    "confidence": "medium",
+    "passed": true
+  },
+  {
+    "requirements_fixture": "## Procurement and tender notices\nUsers browse records.",
+    "expected": "tender-list",
+    "selected": "tender-list",
+    "confidence": "medium",
+    "passed": true
+  },
+  {
+    "requirements_fixture": "Press releases with news filters",
+    "expected": "news-list",
+    "selected": "news-list",
+    "confidence": "medium",
+    "passed": true
+  },
+  {
+    "requirements_fixture": "Science research mission details",
+    "expected": "research-detail",
+    "selected": "research-detail",
+    "confidence": "medium",
+    "passed": true
+  },
+  {
+    "requirements_fixture": "Department gateway with departments",
+    "expected": "department-gateway",
+    "selected": "department-gateway",
+    "confidence": "medium",
+    "passed": true
+  },
+  {
+    "requirements_fixture": "Recruitment vacancies and careers",
+    "expected": "recruitment",
+    "selected": "recruitment",
+    "confidence": "medium",
+    "passed": true
+  },
+  {
+    "requirements_fixture": "No scholarship schemes. Eligibility is not required. Public information website.",
+    "expected": "ministry-home",
+    "selected": "ministry-home",
+    "confidence": "medium",
+    "passed": true
+  },
+  {
+    "requirements_fixture": "Department: Scholarship Scheme Office\nPublic information website.",
+    "expected": "ministry-home",
+    "selected": "ministry-home",
+    "confidence": "medium",
+    "passed": true
+  },
+  {
+    "requirements_fixture": "",
+    "expected": "ministry-home",
+    "selected": "ministry-home",
+    "confidence": "low",
+    "passed": true
+  }
+]
