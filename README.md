@@ -4,10 +4,6 @@ UX Orchestration turns an uploaded or pasted SRS into a traceable, reviewable fr
 
 The generated website is frontend-only and uses mock data for interactions. Backend services for the generated product and DBIM/GIGW certification are outside the deliverable. Review each run’s source coverage, test evidence, visual findings, compatibility checklist, and manual obligations before using its output.
 
-## Meeting readout
-
-For the end-to-end feature inventory and a presenter-ready walkthrough, see [ONE-WEEK-MEETING-READOUT.md](ONE-WEEK-MEETING-READOUT.md).
-
 ## Run locally
 
 Requirements: Docker Desktop with Compose.
