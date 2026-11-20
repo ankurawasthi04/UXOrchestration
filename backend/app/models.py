@@ -51,11 +51,51 @@ class Project(TimestampMixin, Base):
     source_extraction_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     ui_mode: Mapped[UIMode] = mapped_column(Enum(UIMode, name="ui_mode"), nullable=False)
     ui_technology: Mapped[str] = mapped_column(String(10), default="HTML", nullable=False)
+    codebase_enabled: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    project_framework: Mapped[str] = mapped_column(String(120), default="AUTO", nullable=False)
+    codebase_profile: Mapped[dict] = mapped_column(JSONB, default=dict, nullable=False)
     dbim_rule_set_version: Mapped[str | None] = mapped_column(String(120))
     knowledge_base_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("knowledge_bases.id"))
+    portal_url: Mapped[str | None] = mapped_column(String(1200))
+    portal_username: Mapped[str | None] = mapped_column(String(500))
+    portal_password_encrypted: Mapped[str | None] = mapped_column(Text)
+    portal_profile: Mapped[dict] = mapped_column(JSONB, default=dict, nullable=False)
+    portal_inspected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_by: Mapped[str] = mapped_column(String(180), default="local-user", nullable=False)
     tenant_id: Mapped[str] = mapped_column(String(180), default='local-user',nullable=False,index=True)
     runs: Mapped[list["Run"]] = relationship(back_populates="project")
+
+    @property
+    def portal_password_configured(self) -> bool:
+        return bool(self.portal_password_encrypted)
+
+    @property
+    def portal_profile_status(self) -> str:
+        return str((self.portal_profile or {}).get("status", "NOT_INSPECTED"))
+
+    @property
+    def codebase_profile_status(self) -> str:
+        return str((self.codebase_profile or {}).get("status", "NOT_UPLOADED"))
+
+    @property
+    def codebase_file_count(self) -> int:
+        return int((self.codebase_profile or {}).get("file_count", 0))
+
+    @property
+    def codebase_template_count(self) -> int:
+        return int((self.codebase_profile or {}).get("page_template_count", 0))
+
+    @property
+    def codebase_page_example_count(self) -> int:
+        return int((self.codebase_profile or {}).get("page_example_count", 0))
+
+    @property
+    def codebase_form_example_count(self) -> int:
+        return int((self.codebase_profile or {}).get("form_example_count", 0))
+
+    @property
+    def detected_framework(self) -> str | None:
+        return (self.codebase_profile or {}).get("framework_name")
 
 
 class Run(TimestampMixin, Base):

@@ -316,7 +316,14 @@ def task_graph(specification):
     tasks[-1]['name']='Browser Journey Review — source-derived interactions'
     tasks[-1]['responsibility']='Exercise source-derived frontend journeys with isolated mock state and report passed, failed, manual and untested outcomes.'
     add('build-review','static-review',['integration'])
-    add('package','packaging',['build-review','journey-review'])
+    package_dependencies=['build-review','journey-review']
+    if (specification.get('codebase_extension') or {}).get('enabled'):
+        add('codebase-integration','codebase-integration',['integration','build-review','journey-review'])
+        tasks[-1]['name']='Existing Project UI Modules'
+        tasks[-1]['responsibility']='Translate the reviewed screen into additive modules that match the inspected framework and project conventions.'
+        tasks[-1]['mandatory_reason']='The project was uploaded for extension; native framework modules are required for the change-set ZIP.'
+        package_dependencies.append('codebase-integration')
+    add('package','packaging',package_dependencies)
     workers=max(1,settings.provider_max_concurrency)
     return {'version':2,'pipeline':'SIMPLE_POC','task_contract_version':1,'tasks':tasks,'specification_fingerprint':specification['fingerprint'],'concurrency_limit':workers,
         'execution_policy':f'Up to {workers} isolated route workers generate UX plans and screen candidates concurrently; the coordinator independently reviews, validates, merges, checkpoints, and publishes previews in source order. POC gaps remain exportable and are reported as partial.'}

@@ -16,6 +16,7 @@ def owner(capability,mode):
         'prompt-building':'prompt-builder','domain-inspiration':'domain-research',
         'ux-design':'dbim-ui' if mode=='DBIM' else 'standard-ui','mock-data':'generation',
         'screen-implementation':'generation','integration':'generation','verification':'review',
+        'codebase-integration':'generation',
         'standards-review':'compliance','packaging':'generation','feedback-planning':'planner',
         'prerequisite-planning':'planner'}.get(capability,'planner')
 
@@ -46,7 +47,7 @@ def sync_workflow(state,step,status,message):
         'specification_review':'review','specification_correction':'correction','specification_ready':'planner',
         'parse_requirements':'requirements','dbim_retrieve_rules':'compliance','standard_ui_plan':'standard-ui',
         'dbim_ui_plan':'dbim-ui','domain_inspiration':'domain-research','domain_inspiration_complete':'domain-research',
-        'generate_application':'generation','generate_screen':'generation',
+        'generate_application':'generation','generate_screen':'generation','codebase_integration':'generation',
         'build_ui':'generation','preview_ready':'generation','journey_validation':'review','repair_generation':'correction',
         'repair_journeys':'correction','standard_review':'review','dbim_compliance_review':'compliance',
         'package_application':'generation','final_approval':'review','feedback_start':'correction',

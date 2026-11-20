@@ -2,11 +2,38 @@
 import html
 import json
 import re
+from urllib.parse import urlsplit, urlunsplit
 
 
 _NON_NAV_ROLE = re.compile(r"(?:^|[ /_-])(?:loading|empty|error|success|failure|retry|status|confirmation|receipt|checkout|payment|processing|result|detail|details|showtime|showtimes|seat|seats|selection|select|verification|verify|edit|create|new|submit|cancel|refund|recovery|reset|step|wizard)(?:$|[ /_-])", re.I)
 _SUPPORT_ROLE = re.compile(r"help|support|contact|feedback|accessibility", re.I)
 _INFORMATION_ROLE = re.compile(r"policy|privacy|terms|about|legal|sitemap|related", re.I)
+
+
+def _portal_logo_url(plan: dict, mode: str) -> str | None:
+    """Use the inspected portal's same-origin logo in Standard extensions."""
+    if str(mode).upper() != 'STANDARD':
+        return None
+    extension = plan.get('portal_extension')
+    if not isinstance(extension, dict) or not extension.get('enabled'):
+        return None
+    profile = extension.get('profile') if isinstance(extension.get('profile'), dict) else {}
+    origin = urlsplit(str(profile.get('origin') or ''))
+    if origin.scheme != 'https' or not origin.hostname:
+        return None
+    for asset in profile.get('assets', []):
+        if not isinstance(asset, dict) or asset.get('kind') != 'image':
+            continue
+        value = str(asset.get('url') or '')
+        if not re.search(r'(?i)(?:^|[/_-])(?:logo|wordmark|brand)(?:[/_.-]|$)', value):
+            continue
+        parsed = urlsplit(value if value.startswith('https://') else urlunsplit((origin.scheme, origin.netloc, value, '', '')))
+        if (parsed.scheme != 'https' or parsed.hostname != origin.hostname or parsed.port != origin.port
+                or parsed.username or parsed.password or parsed.query or parsed.fragment
+                or not re.search(r'(?i)\.(?:svg|png|jpe?g|webp)$', parsed.path)):
+            continue
+        return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, '', ''))
+    return None
 
 
 def _page_is_public(page: dict) -> bool:
@@ -93,8 +120,12 @@ def generate_project(requirements: str, mode: str, plan: dict) -> dict[str, str]
     radius = design.get('radius') or {'sm': 10, 'md': 16, 'lg': 24}
     space = design.get('spacing_px') or [4, 8, 12, 16, 24, 32, 48]
     font_stack = design.get('font_stack') or 'ProjectFont,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif'
+    portal_font = standard_theme.get('portal_font_family')
+    if isinstance(portal_font, str) and re.fullmatch(r"[A-Za-z0-9 ,_'\"-]{1,120}", portal_font):
+        font_stack = portal_font + ',Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif'
     primary = standard_theme.get('primary', primary)
     logo = next((a for a in plan.get("assets", []) if a.get("category") == "logo"), None)
+    portal_logo = None if logo else _portal_logo_url(plan, mode)
     brand_words=str(plan.get('project_name') or 'Generated site').strip().split()
     brand_initials=''.join(word[0] for word in brand_words[:2] if word)[:2].upper() or 'UI'
     font = next((a for a in plan.get("assets", []) if a.get("category") == "font"), None)
@@ -107,6 +138,27 @@ def generate_project(requirements: str, mode: str, plan: dict) -> dict[str, str]
         css += '.standard-site-header{padding:0;background:var(--surface);border:0;border-bottom:1px solid var(--soft);box-shadow:0 6px 22px #172b3a0b}.brand-row{max-width:1200px;margin:auto;padding:20px 28px}.brand-home{display:inline-flex;align-items:center;gap:14px;color:var(--ink);font-size:1.2rem;font-weight:700;text-decoration:none}.brand-home img{display:block;width:auto;max-width:180px;max-height:64px;object-fit:contain}.navigation-band{border-top:1px solid var(--soft);background:var(--surface)}.primary-nav{max-width:1200px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:6px}.primary-nav a{display:inline-flex;align-items:center;min-height:52px;padding:12px 14px;color:var(--ink);font-weight:600;text-decoration:none;border-bottom:3px solid transparent}.primary-nav a:hover,.primary-nav a[aria-current="page"]{color:var(--primary);border-bottom-color:var(--primary);background:var(--soft)}.menu-toggle{display:none;max-width:1200px;width:calc(100% - 32px);margin:8px 16px;padding:12px 16px;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--soft);border-radius:8px}.standard-site-footer{margin-top:64px;background:#172b3a;color:#f8fafc;border:0;padding:40px max(24px,calc((100% - 1144px)/2)) 28px}.standard-site-footer a{color:#f8fafc}.footer-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px}.footer-group h2{margin:0 0 12px;font-size:1rem}.footer-group nav{display:grid;gap:8px;margin:0}.footer-bottom{border-top:1px solid #ffffff38;margin-top:28px;padding-top:18px}.standard-home-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);align-items:center;gap:clamp(24px,5vw,64px);padding:clamp(28px,6vw,72px);margin:0 0 40px;border-radius:20px;background:linear-gradient(120deg,#eef5f2,#f6f8fb);overflow:hidden}.standard-home-hero h1{font-size:clamp(2rem,4vw,3.25rem);line-height:1.1;max-width:18ch}.standard-home-hero p{max-width:62ch;color:var(--muted);font-size:1.1rem;line-height:1.65}.standard-home-art img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;border-radius:14px}.external-asset-credit{display:block;margin-top:6px;color:var(--muted);font-size:.75rem;line-height:1.4}.external-asset-credit a{color:inherit;text-decoration:underline}@media(max-width:700px){.brand-row{padding:16px}.navigation-band.menu-ready .menu-toggle{display:block}.navigation-band.menu-ready .primary-nav{display:none;padding:4px 16px 14px;flex-direction:column;align-items:stretch}.navigation-band.menu-ready.is-open .primary-nav{display:flex}.primary-nav a{min-height:46px;border-bottom:0;border-left:3px solid transparent}.primary-nav a[aria-current="page"]{border-left-color:var(--primary)}.standard-site-footer{padding:32px 20px}.standard-home-hero{grid-template-columns:1fr;padding:24px;border-radius:12px}.standard-home-art img{max-height:230px}}'
         if standard_theme:
             css += ':root{--primary:'+standard_theme['primary']+';--primary-hover:'+standard_theme['primary_hover']+';--accent:'+standard_theme['accent']+';--page:'+standard_theme['canvas']+';--surface:'+standard_theme['surface']+';--ink:'+standard_theme['ink']+';--muted:'+standard_theme['muted']+';--line:'+standard_theme['border']+';--soft:'+standard_theme['soft']+';--success:'+standard_theme['success']+';--warning:'+standard_theme['warning']+';--error:'+standard_theme['error']+';--radius-sm:'+str(radius['sm'])+'px;--radius-md:'+str(radius['md'])+'px;--radius-lg:'+str(radius['lg'])+'px;--shadow-sm:0 2px 8px rgba(28,33,64,.06);--shadow-md:0 14px 38px rgba(28,33,64,.10);'+''.join('--space-'+str(index+1)+':'+str(value)+'px;' for index,value in enumerate(space[:7]))+'}body{font-family:'+font_stack+';background:var(--page);color:var(--ink)}main :is(input,select,textarea){border-color:var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm)}main button{border-radius:var(--radius-sm);background:var(--primary);box-shadow:var(--shadow-sm)}main button:hover:not(:disabled){background:var(--primary-hover)}main :is(a,button,input,select,textarea,summary):focus-visible{outline-color:var(--accent)}.brand-row{padding-top:24px;padding-bottom:24px}.primary-nav a{border-radius:10px 10px 0 0}.primary-nav a:hover,.primary-nav a[aria-current="page"]{background:var(--soft)}.standard-site-footer{background:var(--ink);color:var(--surface)}.standard-site-footer a{color:var(--surface)}.footer-bottom{border-color:color-mix(in srgb,var(--surface) 24%,transparent)}.standard-home-hero{background:linear-gradient(128deg,var(--soft),var(--surface));box-shadow:var(--shadow-sm)}main .card{border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}main a.card:hover,main .card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:var(--shadow-md)}main .card :is(h2,h3){color:var(--ink)}main .card p{color:var(--muted)}@media(prefers-reduced-motion:reduce){main .card,main button{transition:none!important}}'
+        portal = plan.get('portal_extension', {}).get('profile', {}) if isinstance(plan.get('portal_extension'), dict) else {}
+        desktop_shell = next((item.get('regions', {}) for item in portal.get('shell_patterns', []) if item.get('viewport') == 'desktop'), {})
+        def safe_observed_color(value):
+            return value if isinstance(value, str) and re.fullmatch(r'(?:#[0-9a-fA-F]{3,8}|rgba?\([\d.,%\s]+\))', value) else None
+        header_observed = desktop_shell.get('header', {})
+        nav_observed = desktop_shell.get('nav', {})
+        footer_observed = desktop_shell.get('footer', {})
+        header_bg = safe_observed_color(header_observed.get('background'))
+        header_fg = safe_observed_color(header_observed.get('color'))
+        nav_bg = safe_observed_color(nav_observed.get('background'))
+        nav_fg = safe_observed_color(nav_observed.get('color'))
+        footer_bg = safe_observed_color(footer_observed.get('background'))
+        footer_fg = safe_observed_color(footer_observed.get('color'))
+        shell_css = []
+        if header_bg: shell_css.append('header.standard-site-header,.brand-row{background:'+header_bg+'}')
+        if header_fg: shell_css.append('.brand-home{color:'+header_fg+'}')
+        if nav_bg: shell_css.append('.navigation-band,.primary-nav{background:'+nav_bg+'}')
+        if nav_fg: shell_css.append('.primary-nav a{color:'+nav_fg+'}')
+        if footer_bg: shell_css.append('.standard-site-footer{background:'+footer_bg+'}')
+        if footer_fg: shell_css.append('.standard-site-footer,.standard-site-footer a{color:'+footer_fg+'}')
+        if shell_css: css += ''.join(shell_css)
     if mode == 'DBIM':
         # Use the source palette for every colour in this local DBIM template.
         palette = tokens.get('primary_palettes', {}).get('Blue', ['#162F6A', '#214AAB', '#5279D7', '#A3BBF3', '#D2DFFF'])
@@ -135,6 +187,8 @@ def generate_project(requirements: str, mode: str, plan: dict) -> dict[str, str]
     nav = '<div class="navigation-band"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu>Menu</button><nav id="primary-navigation" class="primary-nav" aria-label="Main navigation">' + nav_links + '</nav></div>'
     if logo:
         brand = '<img src="' + html.escape(logo['path'],quote=True) + '" alt="' + title + ' logo"><strong>' + title + '</strong>'
+    elif portal_logo:
+        brand = '<img src="' + html.escape(portal_logo,quote=True) + '" alt="' + title + ' logo"><strong>' + title + '</strong>'
     else:
         brand = ('<span class="brand-mark" aria-hidden="true">' + html.escape(brand_initials) + '</span>' if mode == 'STANDARD' else '') + '<strong>' + title + '</strong>'
     ownership = '<p>' + html.escape(str(public['ownership'])) + '</p>' if public.get('ownership') else ''

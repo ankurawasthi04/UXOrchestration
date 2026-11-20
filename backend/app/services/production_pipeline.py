@@ -33,6 +33,7 @@ CAPABILITIES = {
     'mock-data': 'Preserve supplied data and model coherent frontend-only state.',
     'screen-implementation': 'Implement the assigned frontend contract using shared components and mock state.',
     'integration': 'Assemble frontend routes, components and shared state.',
+    'codebase-integration': 'Create additive frontend UI modules that follow the inspected existing project architecture.',
     'verification': 'Record independent evidence; never infer functional success from markup.',
     'standards-review': 'Report applicable automated and manual standards obligations.',
     'packaging': 'Publish the same verified frontend snapshot to preview and ZIP.'}
@@ -229,7 +230,7 @@ def review_specification(contract, configuration, cache_root, usage, progress=No
             category=finding.get('category')
             if finding.get('severity')=='BLOCKING' and category=='MISSING_BEHAVIOR' and not finding.get('routes'):
                 quote=' '.join(str(finding.get('source_quote','')).split()).casefold()
-                parts=[part for row in contract.get('semantic_interpretation',{}).get('requirements',[]) if row['id']==finding.get('requirement_id') for part in row.get('parts',[]) if ' '.join(part.get('source_quote','').split()).casefold()==quote]
+                parts=[part for row in (contract.get('semantic_interpretation') or {}).get('requirements',[]) if row['id']==finding.get('requirement_id') for part in row.get('parts',[]) if ' '.join(part.get('source_quote','').split()).casefold()==quote]
                 if len(parts)==1 and parts[0].get('kind') in ('SERVICE','MANUAL') and not parts[0].get('routes'):
                     finding['reported_severity']='BLOCKING';finding['severity']='REVIEW'
                     finding['category']=category='EXTERNAL_EVIDENCE'
@@ -242,7 +243,7 @@ def review_specification(contract, configuration, cache_root, usage, progress=No
             if not isinstance(finding.get('message'),str) or not isinstance(finding.get('source_quote'),str):raise ValueError('Finding needs message and source_quote')
             if category=='MISSING_BEHAVIOR' and finding.get('requirement_id'):
                 quote=' '.join(str(finding.get('source_quote','')).split()).casefold()
-                parts=[part for row in contract.get('semantic_interpretation',{}).get('requirements',[]) if row['id']==finding['requirement_id'] for part in row.get('parts',[]) if ' '.join(part.get('source_quote','').split()).casefold()==quote and part.get('kind')=='UI']
+                parts=[part for row in (contract.get('semantic_interpretation') or {}).get('requirements',[]) if row['id']==finding['requirement_id'] for part in row.get('parts',[]) if ' '.join(part.get('source_quote','').split()).casefold()==quote and part.get('kind')=='UI']
                 if len(parts)==1 and parts[0].get('applicability_reason'):
                     owned=parts[0]['routes']
                     reported=finding.get('routes',[])
@@ -286,8 +287,9 @@ def review_specification(contract, configuration, cache_root, usage, progress=No
 
 def build_specification(contract, mode, review):
     source=contract.get('source_text','')
+    semantic_interpretation=contract.get('semantic_interpretation') or {}
     obligations=[]
-    interpretations={r['id']:r['parts'] for r in contract.get('semantic_interpretation',{}).get('requirements',[])}
+    interpretations={r['id']:r.get('parts',[]) for r in semantic_interpretation.get('requirements',[])}
     for requirement in contract.get('requirements',[]):
         if requirement['id'] in interpretations:
             for index,part in enumerate(interpretations[requirement['id']]):
@@ -332,8 +334,9 @@ def build_specification(contract, mode, review):
     return {'version':VERSION,'scope':'FRONTEND_ONLY','generation_policy':'NO_CLARIFICATION: implement identified source tasks; use reversible frontend mock defaults; show unavailable approved content honestly; record assumptions and conflicting source obligations.','mode':mode,'fingerprint':fingerprint({'contract':{k:v for k,v in contract.items() if k!='planner_usage'},'review':review,'mode':mode}),
         'source':{'fingerprint':hashlib.sha256(source.encode()).hexdigest(),'characters':len(source),'association':contract.get('source_association','unknown'),'extraction_id':contract.get('source_extraction_id'),'provenance':contract.get('source_provenance',{}),'source_origins':contract.get('source_origins',[]),'entry_route_assumption':contract.get('entry_route_assumption')},'source_coverage':contract.get('source_coverage'),'plan_review':contract.get('plan_review',{}),
         'screens':contract['screens'],'navigation_plan':contract.get('navigation_plan',{}),'agent_prompts':agent_prompts,'obligations':obligations,'roles':review.get('roles',[]),
+        'codebase_extension':{'enabled':True,'framework':contract.get('codebase_extension',{}).get('profile',{}).get('framework_name')} if contract.get('codebase_extension') else None,
         'data_entities':review.get('data_entities',[]),'workflows':review.get('workflows',[]),
-        'questions':questions,'review_findings':findings,'source_tables':contract.get('semantic_interpretation',{}).get('tables',[]),
+        'questions':questions,'review_findings':findings,'source_tables':semantic_interpretation.get('tables',[]),
         'traceability':traceability,
         'gate':'BLOCKED' if traceability['issues'] or any(f['severity']=='BLOCKING' for f in findings) else 'READY',
         'limitations':['Mock workflows do not verify real authentication, APIs, delivery or infrastructure.',
@@ -342,7 +345,7 @@ def build_specification(contract, mode, review):
 
 def source_traceability(contract, obligations):
     routes={s['route'] for s in contract['screens']};issues=[];rows=[]
-    inventory=contract.get('source_inventory',{}).get('requirements',{})
+    inventory=(contract.get('source_inventory') or {}).get('requirements',{})
     requirements={r['id']:r for r in contract.get('requirements',[])}
     for identifier in inventory.keys()-requirements.keys():issues.append('Source requirement omitted from plan: '+identifier)
     interpreted=contract.get('semantic_interpretation')
@@ -358,7 +361,7 @@ def source_traceability(contract, obligations):
             'obligation_ids':[o['id'] for o in mapped],'routes':sorted({r for o in mapped for r in o['routes']}),
             'dispositions':sorted({o['kind'] for o in mapped}),'status':'MAPPED_REVIEW_REQUIRED' if mapped else 'MISSING'})
     return {'status':'INCOMPLETE' if issues else 'MAPPED_REVIEW_REQUIRED','issues':issues,'requirements':rows,
-        'source_blocks':contract.get('source_inventory',{}).get('blocks',[]),
+        'source_blocks':(contract.get('source_inventory') or {}).get('blocks',[]),
         'note':'Mapping coverage is not proof of correct source interpretation, functional behavior or standards compliance.'}
 
 
@@ -414,6 +417,9 @@ def create_task_graph(specification):
         key=fingerprint(screen['route'])[:12];add('verify-'+key,'verification',['journey-oracle'],screen['route'],screen.get('requirement_ids',[]));checks.append('verify-'+key)
     if specification['mode']=='DBIM':
         add('standards','standards-review',['integration']);checks.append('standards')
+    if (specification.get('codebase_extension') or {}).get('enabled'):
+        add('codebase-integration','codebase-integration',['integration']+(['standards'] if specification['mode']=='DBIM' else []))
+        checks.append('codebase-integration')
     add('package','packaging',checks)
     from app.settings import settings
     workers=max(1,settings.provider_max_concurrency)

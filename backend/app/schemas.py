@@ -2,7 +2,7 @@ import uuid
 from typing import Literal
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
 
 from app.models import RunStatus, UIMode
 
@@ -15,8 +15,13 @@ class ProjectCreate(BaseModel):
     source_extraction_id: uuid.UUID | None = None
     ui_mode: UIMode
     ui_technology: Literal["HTML", "REACT"] = "HTML"
+    codebase_enabled: bool = False
+    project_framework: str = Field(default="AUTO", min_length=1, max_length=120)
     dbim_rule_set_version: str | None = None
     knowledge_base_id: uuid.UUID | None = None
+    portal_url: str | None = Field(default=None, max_length=1200)
+    portal_username: str | None = Field(default=None, max_length=500)
+    portal_password: SecretStr | None = Field(default=None, max_length=2000, repr=False)
 
 
 class ProjectUpdate(BaseModel):
@@ -27,8 +32,14 @@ class ProjectUpdate(BaseModel):
     source_extraction_id: uuid.UUID | None = None
     ui_mode: UIMode | None = None
     ui_technology: Literal["HTML", "REACT"] | None = None
+    codebase_enabled: bool | None = None
+    project_framework: str | None = Field(default=None, min_length=1, max_length=120)
     dbim_rule_set_version: str | None = None
     knowledge_base_id: uuid.UUID | None = None
+    portal_url: str | None = Field(default=None, max_length=1200)
+    portal_username: str | None = Field(default=None, max_length=500)
+    portal_password: SecretStr | None = Field(default=None, max_length=2000, repr=False)
+    clear_portal_password: bool = False
 
 
 class ProjectRead(BaseModel):
@@ -41,9 +52,27 @@ class ProjectRead(BaseModel):
     source_extraction_id: uuid.UUID | None = None
     ui_mode: UIMode
     ui_technology: Literal["HTML", "REACT"] = "HTML"
+    codebase_enabled: bool = False
+    project_framework: str = "AUTO"
+    codebase_profile_status: str = "NOT_UPLOADED"
+    codebase_file_count: int = 0
+    codebase_template_count: int = 0
+    codebase_page_example_count: int = 0
+    codebase_form_example_count: int = 0
+    detected_framework: str | None = None
     dbim_rule_set_version: str | None
     knowledge_base_id: uuid.UUID | None
+    portal_url: str | None = None
+    portal_username: str | None = None
+    portal_password_configured: bool = False
+    portal_inspected_at: datetime | None = None
+    portal_profile_status: str = "NOT_INSPECTED"
     created_at: datetime
+
+    @field_validator("portal_profile_status", mode="before")
+    @classmethod
+    def project_portal_profile_status(cls, value):
+        return value or "NOT_INSPECTED"
 
 
 class RunCreate(BaseModel):

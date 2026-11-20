@@ -20,10 +20,25 @@ export interface Project {
   source_extraction_id?: string | null
   ui_technology: 'HTML' | 'REACT'
   ui_mode: UIMode
+  codebase_enabled?: boolean
+  project_framework?: string
+  codebase_profile_status?: string
+  codebase_file_count?: number
+  codebase_template_count?: number
+  codebase_page_example_count?: number
+  codebase_form_example_count?: number
+  detected_framework?: string | null
   dbim_rule_set_version?: string | null
   knowledge_base_id?: string | null
+  portal_url?: string | null
+  portal_username?: string | null
+  portal_password_configured?: boolean
+  portal_inspected_at?: string | null
+  portal_profile_status?: string
   created_at: string
 }
+
+export type ProjectWrite = Omit<Project, 'id' | 'created_at' | 'portal_password_configured' | 'portal_inspected_at' | 'portal_profile_status' | 'codebase_profile_status' | 'codebase_file_count' | 'codebase_template_count' | 'codebase_page_example_count' | 'codebase_form_example_count' | 'detected_framework'> & { portal_password?: string; clear_portal_password?: boolean }
 
 export interface Run {
   id: string
@@ -132,8 +147,15 @@ export const api = {
   submitFeedback: (runId: string, payload: {feedback: string; routes: string[] | null; colors?: {primary: string; secondary: string}}) => request<Run>(`/runs/${runId}/feedback`, {method: 'POST', body: JSON.stringify(payload)}),
   projects: () => request<Project[]>('/projects'),
   project: (projectId: string) => request<Project>(`/projects/${projectId}`),
-  createProject: (payload: Omit<Project, 'id' | 'created_at'>) => request<Project>('/projects', { method: 'POST', body: JSON.stringify(payload) }),
-  updateProject: (projectId: string, payload: Partial<Omit<Project, 'id' | 'created_at'>>) => request<Project>(`/projects/${projectId}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  createProject: (payload: ProjectWrite) => request<Project>('/projects', { method: 'POST', body: JSON.stringify(payload) }),
+  updateProject: (projectId: string, payload: Partial<ProjectWrite>) => request<Project>(`/projects/${projectId}`, { method: 'PUT', body: JSON.stringify(payload) }),
+  uploadCodebase: async (projectId: string, file: File) => {
+    const formData = new FormData(); formData.append('file', file)
+    const response = await fetch(`/api/v1/projects/${projectId}/codebase`, { method: 'POST', body: formData })
+    if (!response.ok) { const payload = await response.json().catch(() => ({})); throw new Error(payload.detail ?? `Unable to inspect project ZIP (${response.status})`) }
+    return response.json() as Promise<{status:string;framework:string;detected_frameworks:{id:string;name:string; evidence:string}[];file_count:number;context_file_count:number;asset_count:number;page_template_count:number;page_example_count:number;form_example_count:number;page_examples:{path:string;page_type:string;form_count:number;control_count:number;headings:string[];field_labels:string[];fields:Record<string,string|boolean>[];actions:string[];table_headers:string[];layout_includes:string[];css_classes:string[]}[];inspection_policy:string}>
+  },
+  inspectPortal: (projectId: string) => request<{status:string;pages_inspected:number;assets_found:number;profile:Record<string,unknown>}>(`/projects/${projectId}/inspect-portal`, { method: 'POST', body: '{}' }),
   extractSrs: async (file: File): Promise<SrsExtraction> => {
     const formData = new FormData(); formData.append('file', file)
     const response = await fetch('/api/v1/projects/extract-srs', {method: 'POST', body: formData})

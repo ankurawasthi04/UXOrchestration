@@ -4,6 +4,7 @@ import io
 import time
 import uuid
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 import boto3
@@ -20,10 +21,12 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Agent, AgentPromptVersion, Approval, Asset, AuditEvent, GeneratedFile, KnowledgeBase, KnowledgeChunk, KnowledgeDocument, LLMConfiguration, Project, RuleSet, RuleVersion, Run, RunEvent, RunStatus, UIMode
 from app.schemas import AgentCreate, AgentUpdate, EventRead, LLMConfigurationUpdate, ProjectCreate, ProjectRead, ProjectUpdate, RunCreate, RunRead
-from app.services.llm import ASSET_CATEGORIES, analyze_srs_with_llm, classify_assets_with_llm, encrypt_api_key, test_llm_connection
+from app.services.llm import ASSET_CATEGORIES, analyze_srs_with_llm, classify_assets_with_llm, encrypt_api_key, decrypt_api_key, test_llm_connection
 from app.services.providers import PROVIDERS
 from app.services.workflow import run_generation
 from app.settings import settings
+from app.services.codebase import inspect_archive as inspect_codebase_archive, save_archive as save_codebase_archive
+from app.services.codebase import FRAMEWORK_LABELS
 
 @asynccontextmanager
 async def lifespan(app):
@@ -433,6 +436,11 @@ def list_projects(request: Request, db: Session = Depends(get_db)):
 
 @app.post("/api/v1/projects", response_model=ProjectRead, status_code=201)
 def create_project(payload: ProjectCreate, db: Session = Depends(get_db), request: Request = None):
+    if payload.project_framework not in FRAMEWORK_LABELS:
+        raise HTTPException(status_code=422, detail="Select a supported framework or use Auto-detect")
+    portal_url = _validated_portal_url(payload.portal_url)
+    if portal_url and (not payload.portal_username or not payload.portal_password):
+        raise HTTPException(status_code=422, detail="Enter the UAT portal username and password to save this portal connection")
     if payload.ui_mode == UIMode.DBIM and payload.knowledge_base_id and not db.get(KnowledgeBase, payload.knowledge_base_id):
         raise HTTPException(status_code=422, detail="Knowledge base does not exist")
     if payload.source_extraction_id:
@@ -443,7 +451,11 @@ def create_project(payload: ProjectCreate, db: Session = Depends(get_db), reques
         require_extraction(archive, claims, roles)
         if not (archive / 'extracted-text.txt').is_file():
             raise HTTPException(status_code=422, detail="The selected SRS extraction has no preserved source text")
-    project = Project(**payload.model_dump())
+    values = payload.model_dump(exclude={"portal_password"})
+    values["portal_url"] = portal_url
+    project = Project(**values)
+    if payload.portal_password:
+        project.portal_password_encrypted = encrypt_api_key(payload.portal_password.get_secret_value())
     if request is not None:
         from app.services.authorization import identity
         project.created_by,project.tenant_id=identity(request.state.user)
@@ -468,10 +480,32 @@ def update_project(project_id: uuid.UUID, payload: ProjectUpdate, db: Session = 
         raise HTTPException(status_code=404, detail="Project not found")
 
     updates = payload.model_dump(exclude_unset=True)
+    password = updates.pop("portal_password", None)
+    clear_password = updates.pop("clear_portal_password", False)
+    old_portal_url = project.portal_url
+    if "portal_url" in updates:
+        updates["portal_url"] = _validated_portal_url(updates["portal_url"])
+        if updates["portal_url"] != old_portal_url:
+            project.portal_profile = {}
+            project.portal_inspected_at = None
+    if clear_password:
+        project.portal_password_encrypted = None
+    if password:
+        project.portal_password_encrypted = encrypt_api_key(password.get_secret_value())
     if "identity" in updates and updates["identity"] is None:
         raise HTTPException(status_code=422, detail="Identity cannot be null")
     if updates.get("ui_technology", "HTML") is None:
         raise HTTPException(status_code=422, detail="UI technology cannot be null")
+    if updates.get('project_framework') is not None and updates['project_framework'] not in FRAMEWORK_LABELS:
+        raise HTTPException(status_code=422, detail="Select a supported framework or use Auto-detect")
+    if 'project_framework' in updates and project.codebase_profile_status == 'READY':
+        profile = dict(project.codebase_profile or {})
+        selected = updates['project_framework']
+        effective = (profile.get('detected_framework') or profile.get('framework')) if selected == 'AUTO' else selected
+        profile['selected_framework'] = selected
+        profile['framework'] = effective
+        profile['framework_name'] = FRAMEWORK_LABELS.get(effective, FRAMEWORK_LABELS['OTHER'])
+        project.codebase_profile = profile
     if updates.get('source_extraction_id'):
         from app.services.authorization import require_extraction
         archive = Path(settings.workspace_root).resolve() / 'srs-analysis' / str(updates['source_extraction_id'])
@@ -480,7 +514,7 @@ def update_project(project_id: uuid.UUID, payload: ProjectUpdate, db: Session = 
         require_extraction(archive, claims, roles)
         if not (archive / 'extracted-text.txt').is_file():
             raise HTTPException(status_code=422, detail="The selected SRS extraction has no preserved source text")
-    if not updates:
+    if not updates and not password and not clear_password:
         return project
 
     if updates.get("ui_mode") == UIMode.DBIM and updates.get("knowledge_base_id") and not db.get(KnowledgeBase, updates["knowledge_base_id"]):
@@ -489,10 +523,81 @@ def update_project(project_id: uuid.UUID, payload: ProjectUpdate, db: Session = 
     for key, value in updates.items():
         setattr(project, key, value)
 
+    if project.portal_url and not project.portal_password_encrypted:
+        raise HTTPException(status_code=422, detail="Save a portal password before enabling portal extension")
+
     db.add(project)
     db.commit()
     db.refresh(project)
     return project
+
+
+@app.post("/api/v1/projects/{project_id}/codebase", status_code=201)
+def upload_project_codebase(project_id: uuid.UUID, file: UploadFile = File(...), db: Session = Depends(get_db)):
+    """Inspect an uploaded source ZIP without executing or installing its contents."""
+    project = db.get(Project, project_id)
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    if not project.codebase_enabled:
+        raise HTTPException(status_code=409, detail="Enable existing-codebase extension in project settings before uploading a source ZIP")
+    if not (file.filename or '').lower().endswith('.zip'):
+        raise HTTPException(status_code=415, detail="Upload a .zip project archive")
+    temporary = None
+    try:
+        temporary = save_codebase_archive(str(project.id), file, Path(settings.workspace_root).resolve())
+        profile = inspect_codebase_archive(str(project.id), temporary, Path(settings.workspace_root).resolve(), project.project_framework)
+        # Persist only the sanitized profile. The original archive may contain
+        # secrets and is discarded immediately after static inspection.
+        temporary.unlink(missing_ok=True)
+    except ValueError as error:
+        if temporary:
+            temporary.unlink(missing_ok=True)
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    except Exception as error:
+        if temporary:
+            temporary.unlink(missing_ok=True)
+        raise HTTPException(status_code=422, detail="Could not safely inspect this ZIP. Re-export the project as a standard ZIP archive and retry.") from error
+    project.codebase_profile = profile
+    if project.project_framework == 'AUTO':
+        project.project_framework = profile.get('framework', 'OTHER')
+    db.add(project)
+    db.commit()
+    return {"status": "READY", "framework": profile.get("framework_name"),
+            "detected_frameworks": profile.get("detections", []), "file_count": profile.get("file_count", 0),
+            "context_file_count": profile.get("context_file_count", 0), "asset_count": len(profile.get("assets", [])),
+            "page_template_count": profile.get("page_template_count", 0),
+            "page_example_count": profile.get("page_example_count", 0),
+            "form_example_count": profile.get("form_example_count", 0),
+            "page_examples": profile.get("page_examples", []),
+            "inspection_policy": profile.get("inspection_policy"), "excluded_paths": profile.get("excluded_paths")}
+
+
+@app.get("/api/v1/runs/{run_id}/artifacts/codebase-patch")
+def download_codebase_patch(run_id: uuid.UUID, db: Session = Depends(get_db)):
+    run = db.get(Run, run_id)
+    if not run:
+        raise HTTPException(status_code=404, detail="Run not found")
+    report = (run.state or {}).get('codebase_report') or {}
+    if report.get('status') != 'READY':
+        raise HTTPException(status_code=409, detail="No framework-native codebase patch is available for this run")
+    base = (Path(settings.workspace_root).resolve() / str(run.id) / "source").resolve()
+    archive = io.BytesIO()
+    written = 0
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as output:
+        for artifact in db.query(GeneratedFile).filter_by(run_id=run.id).all():
+            path = artifact.path
+            target = (base / path).resolve()
+            if base not in target.parents or not target.is_file():
+                continue
+            if path.startswith('codebase-additions/'):
+                output.write(target, path.removeprefix('codebase-additions/'))
+                written += 1
+            elif path == 'codebase-integration.md':
+                output.write(target, 'INTEGRATION.md')
+        if written == 0:
+            raise HTTPException(status_code=409, detail="Patch report is ready but its generated module files are unavailable")
+    return Response(archive.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="{run.run_id}-codebase-patch.zip"'})
 
 
 def project_run_snapshot(project, asset_ids=()):
@@ -502,13 +607,81 @@ def project_run_snapshot(project, asset_ids=()):
         "project_name": project.name, "identity": project.identity,
         "dbim_rule_set_version": project.dbim_rule_set_version,
         "knowledge_base_id": str(project.knowledge_base_id) if project.knowledge_base_id else None,
-        "asset_ids": [str(identifier) for identifier in asset_ids]}
+        "asset_ids": [str(identifier) for identifier in asset_ids],
+        "portal_extension": ({"enabled": True, "url": project.portal_url,
+            "profile": project.portal_profile or {}, "inspected_at": project.portal_inspected_at.isoformat() if project.portal_inspected_at else None}
+            if project.portal_url else None),
+        "codebase_extension": ({"enabled": True, "framework": project.project_framework,
+            "profile": project.codebase_profile or {}}
+            if project.codebase_enabled else None)}
+
+
+def _validated_portal_url(value):
+    if value is None or not str(value).strip():
+        return None
+    from urllib.parse import urlsplit
+    candidate = str(value).strip()
+    try:
+        parsed = urlsplit(candidate)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail="Portal URL is malformed") from error
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:
+        raise HTTPException(status_code=422, detail="Portal URL must be an HTTPS page URL without embedded credentials, query parameters, or a fragment")
+    return candidate.rstrip("/")
+
+
+@app.post("/api/v1/projects/{project_id}/inspect-portal")
+def inspect_project_portal(project_id: uuid.UUID, db: Session = Depends(get_db)):
+    project = db.get(Project, project_id)
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found")
+    if not project.portal_url or not project.portal_username or not project.portal_password_encrypted:
+        raise HTTPException(status_code=409, detail="Save the portal URL and login credentials before inspection")
+    password = decrypt_api_key(project.portal_password_encrypted)
+    project.portal_profile = {"status": "SCANNING"}
+    project.portal_inspected_at = None
+    db.commit()
+    try:
+        response = httpx.post("http://validator:9000/inspect-portal", json={
+            "url": project.portal_url, "username": project.portal_username, "password": password,
+            "max_pages": 8,
+        }, timeout=httpx.Timeout(180, connect=8))
+        response.raise_for_status()
+        profile = response.json()
+    except httpx.HTTPStatusError as error:
+        try:
+            detail = error.response.json().get("detail", "Portal inspection was rejected")
+        except ValueError:
+            detail = "Portal inspection was rejected"
+        project.portal_profile = {"status": "FAILED", "message": str(detail)[:500]}
+        project.portal_inspected_at = None
+        db.commit()
+        raise HTTPException(status_code=422, detail=str(detail)[:500]) from error
+    except httpx.HTTPError as error:
+        project.portal_profile = {"status": "FAILED", "message": "Portal inspection service is unavailable"}
+        project.portal_inspected_at = None
+        db.commit()
+        raise HTTPException(status_code=502, detail="Portal inspection service is unavailable; project credentials remain saved") from error
+    if profile.get("status") != "INSPECTED" or not profile.get("pages"):
+        project.portal_profile = {"status": profile.get("status", "FAILED"), "message": profile.get("message", "Inspection did not complete")[:500]}
+        db.commit()
+        raise HTTPException(status_code=422, detail=project.portal_profile["message"])
+    project.portal_profile = profile
+    project.portal_inspected_at = datetime.now(timezone.utc)
+    db.commit()
+    db.refresh(project)
+    return {"status": project.portal_profile_status, "pages_inspected": len(profile.get("pages", [])),
+        "assets_found": len(profile.get("assets", [])), "profile": profile}
 
 
 def _create_run(project_id: uuid.UUID, payload: RunCreate, db: Session):
     project = db.query(Project).filter_by(id=project_id).with_for_update().first()
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
+    if project.portal_url and (project.portal_profile_status != "INSPECTED" or not project.portal_inspected_at):
+        raise HTTPException(status_code=409, detail="Inspect the saved portal before generating new screens")
+    if project.codebase_enabled and project.codebase_profile_status != 'READY':
+        raise HTTPException(status_code=409, detail="Upload and inspect the existing project ZIP before generating extension modules")
     from app.services.run_control import ACTIVE
     if db.query(Run).filter(Run.project_id==project_id,Run.status.in_(ACTIVE)).count() >= settings.project_active_run_limit:
         raise HTTPException(status_code=409,detail='Project has reached its active generation limit; wait or cancel an active run')
@@ -525,7 +698,9 @@ def _create_run(project_id: uuid.UUID, payload: RunCreate, db: Session):
             raise HTTPException(status_code=409, detail="The previous version must finish generation before the next version can start")
         if (parent.state.get("requirements") != project.requirements or parent.state.get('source_extraction_id') != (str(project.source_extraction_id) if project.source_extraction_id else None) or parent.ui_mode != project.ui_mode
                 or parent.ui_technology != project.ui_technology
-                or parent.state.get("dbim_rule_set_version") != project.dbim_rule_set_version):
+                or parent.state.get("dbim_rule_set_version") != project.dbim_rule_set_version
+                or parent.state.get("portal_extension") != state.get("portal_extension")
+                or parent.state.get("codebase_extension") != state.get("codebase_extension")):
             raise HTTPException(status_code=409, detail="The project SRS or generation mode changed after this version. Start a fresh generation to create a matching version plan.")
         versioning = parent.state.get("versioning", {})
         next_index = int(versioning.get("version_index", -1)) + 1
@@ -846,7 +1021,7 @@ def retry_run(run_id: uuid.UUID, db: Session = Depends(get_db)):
         raise HTTPException(status_code=409, detail="Only failed runs or published output with unfinished generation tasks can be retried")
     from app.services.execution_api import reserve_project_slot
     reserve_project_slot(db,previous.project_id)
-    retry_snapshot = {k:previous.state[k] for k in ('requirements','project_name','identity','source_extraction_id','dbim_rule_set_version','knowledge_base_id','asset_ids','parent_run_id','refinement','revision_number','requirements_analysis','owner_source','owner_answers','owner_answer_history','owner_asset_base','resume_review') if k in previous.state}
+    retry_snapshot = {k:previous.state[k] for k in ('requirements','project_name','identity','source_extraction_id','dbim_rule_set_version','knowledge_base_id','asset_ids','portal_extension','codebase_extension','parent_run_id','refinement','revision_number','requirements_analysis','owner_source','owner_answers','owner_answer_history','owner_asset_base','resume_review') if k in previous.state}
     retry_snapshot['ui_mode'] = previous.ui_mode.value
     new_run = Run(project_id=previous.project_id, ui_mode=previous.ui_mode, ui_technology=previous.ui_technology, status=RunStatus.QUEUED, run_id=str(uuid.uuid4()), max_correction_attempts=settings.max_correction_attempts, state=retry_snapshot)
     db.add(new_run)
